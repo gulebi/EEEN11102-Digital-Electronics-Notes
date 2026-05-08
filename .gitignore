@@ -1,0 +1,18 @@
+# LaTeX build artifacts
+*.aux
+*.auxlock
+*.fdb_latexmk
+*.fls
+*.nav
+*.snm
+*.out
+*.log
+*.toc
+
+# Synctex files
+*.synctex.gz
+*.synctex(busy)
+
+# Temporary files
+*.tmp
+*.bak

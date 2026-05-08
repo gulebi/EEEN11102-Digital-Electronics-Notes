@@ -1,0 +1,2520 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{float} % Required for specifying the position of figures
+\usepackage[justification=centering]{caption} % Required for caption customization
+\usepackage{amsmath} % Required for mathematical equations
+\usepackage{diagbox} % Required for diagonal box in tables
+\usepackage{karnaugh-map} % Required for Karnaugh maps
+\usepackage{hhline} % Required for double horizontal lines in tables
+\usepackage{multirow} % Required for multi-row cells in tables
+\usepackage{enumitem} % Required for customizing lists
+
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=4cm,right=4cm,marginparwidth=2cm]{geometry} % Adjust the page margins
+
+\usepackage{titlesec} % Required for customizing section titles
+
+\titleformat{\paragraph}[block] %  makes paragraph a block heading
+{\normalfont\normalsize\bfseries} % formatting
+{\theparagraph} % numbering (keep or remove)
+{1em} % space between number and title
+{} % code before title
+
+\titlespacing*{\paragraph}
+{0pt} % left margin
+{1ex} % space before
+{0.5em} % space after
+
+\title{Digital Electronics}
+\author{Gleb Ivanov}
+\date{May 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Lecture A.5 Arithmetic Circuits}
+
+\subsection{Decoder}
+
+Selects one out of $2^n$ outputs based on the combination on "n" inputs.
+Used for selecting memory addresses
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_9mC0gGyzyw.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tabular}[t]{lccccc}
+            \hline
+            A & B & $f_0$ & $f_1$ & $f_2$ & $f_3$ \\
+            \hline
+            0 & 0 & 1     & 0     & 0     & 0     \\
+            0 & 1 & 0     & 1     & 0     & 0     \\
+            1 & 0 & 0     & 0     & 1     & 0     \\
+            1 & 1 & 0     & 0     & 0     & 1     \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+\end{figure}
+
+\subsection{Decoder with Enable}
+
+Used for expanding decoder size and in demultiplexing applications where the enable pin acts as a data input.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_rha6Li8zhX.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tabular}[t]{lcccccc}
+            \hline
+            E & A & B & $f_0$ & $f_1$ & $f_2$ & $f_3$ \\
+            \hline
+            0 & x & x & 0     & 0     & 0     & 0     \\
+            1 & 0 & 0 & 1     & 0     & 0     & 0     \\
+            1 & 0 & 1 & 0     & 1     & 0     & 0     \\
+            1 & 1 & 0 & 0     & 0     & 1     & 0     \\
+            1 & 1 & 1 & 0     & 0     & 0     & 1     \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+\end{figure}
+
+\subsection{Demultiplexer}
+
+Demultiplexer (DEMUX) connects single input to one out of "n" outputs.
+
+A 2–to–4-line decoder with enable is an implementation of a 1–to–4-line DEMUX with the enable pin acting as the data input.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_e14D2clhUQ.png}
+    \end{minipage}
+\end{figure}
+
+$sel_1$ and $sel_0$ are the select lines that determine which output line ($f_0$, $f_1$, $f_2$, or $f_3$) will carry the input data ($data$).
+
+\subsection{Encoder}
+
+Inverse of a decoder, it takes $2^n$ inputs and produces "n" outputs.
+
+Encoder has the limitation that it only works correctly if only one input is active at a time.
+
+Example: Octal to Binary Encoder
+\begin{itemize}
+    \setlength{\itemsep}{0em}
+    \item Eight inputs representing octal digits (0-7)
+    \item Three outputs that generate the corresponding 3-bit binary number
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.55\textwidth}
+        \centering
+        \begin{tabular}[t]{cccccccc}
+            \multicolumn{8}{c}{Inputs}            \\
+            \hline
+            D7 & D6 & D5 & D4 & D3 & D2 & D1 & D0 \\
+            \hline
+            0  & 0  & 0  & 0  & 0  & 0  & 0  & 1  \\
+            0  & 0  & 0  & 0  & 0  & 0  & 1  & 0  \\
+            0  & 0  & 0  & 0  & 0  & 1  & 0  & 0  \\
+            0  & 0  & 0  & 0  & 1  & 0  & 0  & 0  \\
+            0  & 0  & 0  & 1  & 0  & 0  & 0  & 0  \\
+            0  & 0  & 1  & 0  & 0  & 0  & 0  & 0  \\
+            0  & 1  & 0  & 0  & 0  & 0  & 0  & 0  \\
+            1  & 0  & 0  & 0  & 0  & 0  & 0  & 0  \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \begin{tabular}[t]{cccc}
+            \multicolumn{3}{c}{Outputs} \\
+            \hline
+            A2 & A1 & A0                \\
+            \hline
+            0  & 0  & 0                 \\
+            0  & 0  & 1                 \\
+            0  & 1  & 0                 \\
+            0  & 1  & 1                 \\
+            1  & 0  & 0                 \\
+            1  & 0  & 1                 \\
+            1  & 1  & 0                 \\
+            1  & 1  & 1                 \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+    \vspace{0.05\textwidth}\\
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_dLy7wfWd9o.png}
+    \end{minipage}
+\end{figure}
+
+\subsection{Priority Encoder}
+
+A priority encoder is a type of encoder that assigns priority to its inputs. The input with the highest subscript has the highest priority. If multiple inputs are active simultaneously, the output corresponds to the highest-priority active input (D3 $>$ D2 $>$ D1 $>$ D0).
+
+It is used in applications where multiple signals may be active at the same time, and it is necessary to determine which signal has the highest priority.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tabular}[t]{cccc}
+            \multicolumn{4}{c}{Inputs} \\
+            \hline
+            D3 & D2 & D1 & D0          \\
+            \hline
+            0  & 0  & 0  & 0           \\
+            0  & 0  & 0  & 1           \\
+            0  & 0  & 1  & x           \\
+            0  & 1  & x  & x           \\
+            1  & x  & x  & x           \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tabular}[t]{cccc}
+            \multicolumn{3}{c}{Outputs} \\
+            \hline
+            A1 & A0 & V                 \\
+            \hline
+            x  & x  & 0                 \\
+            0  & 0  & 1                 \\
+            0  & 1  & 1                 \\
+            1  & 0  & 1                 \\
+            1  & 1  & 1                 \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+\end{figure}
+
+V = "valid bit":
+\begin{itemize}
+    \setlength{\itemsep}{0em}
+    \item It is 1 when at least one input is 1
+    \item If no inputs are active (all 0), V = 0
+\end{itemize}
+
+\subsection{Multiplexer}
+
+A multiplexer (MUX) is a combinational circuit that selects one of "n" input signals and forwards the selected input to a single output line.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_KEfvy5j9K5.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_sd9ptoHjZV.png}
+    \end{minipage}
+\end{figure}
+
+$sel_1$ and $sel_0$ are the select lines that determine which input line ($d_0$, $d_1$, $d_2$, or $d_3$) will be connected to the output ($f$).
+
+\subsection{Adders}
+
+\subsubsection{Half Adder}
+
+A half adder is a combinational circuit that adds two single-bit binary numbers ($A$ and $B$) and produces a sum ($Sum$) and a carry ($Carry$).
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tabular}[t]{cccc}
+            \multicolumn{4}{c}{Half Adder} \\
+            \hline
+            A & B & $Sum$ & $Carry$        \\
+            \hline
+            0 & 0 & 0     & 0              \\
+            0 & 1 & 1     & 0              \\
+            1 & 0 & 1     & 0              \\
+            1 & 1 & 0     & 1              \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \[
+            Sum \ (XOR) = A \cdot \overline{B} + \overline{A} \cdot B = A \oplus B
+        \]
+        \[
+            Carry \ (AND) = A \cdot B
+        \]
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Full Adder}
+
+A full adder is a combinational circuit that adds three single-bit binary numbers ($A$, $B$, and $C_{in}$) and produces a sum ($Sum$) and a carry ($C_{out}$).
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tabular}[t]{cccccc}
+            \multicolumn{5}{c}{Full Adder}       \\
+            \hline
+            A & B & $C_{in}$ & $Sum$ & $C_{out}$ \\
+            \hline
+            0 & 0 & 0        & 0     & 0         \\
+            0 & 0 & 1        & 1     & 0         \\
+            0 & 1 & 0        & 1     & 0         \\
+            0 & 1 & 1        & 0     & 1         \\
+            1 & 0 & 0        & 1     & 0         \\
+            1 & 0 & 1        & 0     & 1         \\
+            1 & 1 & 0        & 0     & 1         \\
+            1 & 1 & 1        & 1     & 1         \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \[
+            Sum = A \oplus B \oplus C_{in}
+        \]
+        \[
+            C_{out} = A \cdot B + C_{in} \cdot B + C_{in} \cdot A
+        \]
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.35\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_NxW4yrI2y1.png}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Ripple Carry Adder}
+
+A ripple carry adder is a type of adder that consists of a series of full adders connected in such a way that the carry output from each full adder is connected to the carry input of the next full adder in the series. This allows for the addition of multi-bit binary numbers.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_8A4OrJnlIv.png}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Parallel Adder}
+
+A parallel adder is a type of adder that can add two multi-bit binary numbers simultaneously. It uses multiple full adders to perform the addition of each corresponding bit of the two numbers, along with any carry from the previous bits.
+
+\subsubsection{Two's Complement}
+
+Two's complement is a method for representing signed integers in binary form. It allows for both positive and negative numbers to be represented in a binary system. By doing this we can perform subtraction by adding the two's complement of a number, which simplifies the design of arithmetic circuits.
+
+To find the two's complement of a binary number, you can follow these steps:
+\begin{enumerate}
+    \setlength{\itemsep}{0em}
+    \item Invert all the bits of the binary number (change 0s to 1s and 1s to 0s).
+    \item Add 1 to the inverted binary number.
+\end{enumerate}
+
+To subtract two binary numbers using two's complement ($M-N$), you can follow these steps:
+\begin{enumerate}
+    \setlength{\itemsep}{0em}
+    \item Take $N$.
+    \item Find the two's complement of $N$.
+    \item Add the two's complement of $N$ to $M$.
+    \item If there is a carry out, discard it. The result is the difference ($M-N$).
+    \item If there is no carry out, the result is negative, and you can find its two's complement to get the magnitude of the negative result.
+\end{enumerate}
+
+\subsubsection{Binary Adder-Subtractors}
+
+A binary adder-subtractor is a combinational circuit that can perform both addition and subtraction of binary numbers. It uses a control signal ($Sub$) to determine whether to add or subtract the two binary numbers.
+
+Each bit of the second number ($B$) is XORed with the $Sub$ signal:
+\begin{itemize}
+    \setlength{\itemsep}{0em}
+    \item If $Sub$ is 0, the circuit performs addition.
+    \item If $Sub$ is 1, the circuit performs subtraction by adding the two's complement of $B$.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_CGYcRgtRoG.png}
+    \end{minipage}
+\end{figure}
+
+By XORing $B$ with $Sub$, we effectively invert $B$ when $Sub$ is 1, and keep it unchanged when $Sub$ is 0. Adding the $Sub$ signal to the least significant bit ($C_{in0}$) of the adder will add 1 when $Sub$ is 1, completing the two's complement operation.
+
+\subsubsection{Contraction}
+
+A contraction is a method of simplifying a combinational circuit by reducing the number of gates and inputs to achieve the same or different functionality. It involves identifying and eliminating redundant logic, combining similar terms, and using Boolean algebra to simplify the expressions.
+
+Example: Incrementing a 3-bit binary number by 1 can be implemented using a full adder with the second input ($B$) set to 001 (binary for 1). The carry input ($C_{in}$) is set to 0, and the sum output will give the incremented value. This can be simplified to a more efficient circuit that directly computes the incremented value without needing a full adder.
+
+\section{Lecture A.6 Sequential Circuits}
+
+We can have feedback from outputs to inputs so that next output becomes function of inputs plus present output. Basic elements are bistable, latches and flip-flops.
+
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_zICeBP7g8D.png}
+        \caption{Block Diagram of a Sequential Circuit}
+        \label{fig:sequential_circuit}
+    \end{minipage}
+\end{figure}
+
+\subsection{Basic Memory Elements}
+
+\subsubsection{SR Latch}
+
+A Set-Reset (SR) latch is a basic memory element that consists of two cross-coupled NAND gates or NOR gates, with two inputs, Set ($\overline{S}$) and Reset ($\overline{R}$), and two outputs, $Q$ and $\overline{Q}$. The SR latch can store one bit of information and is used to create more complex sequential circuits.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_JGUpgm8G1E.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.55\textwidth}
+        \centering
+        \begin{tabular}[t]{rcccc}
+                                      & $\overline{S}$ & $\overline{R}$ & $Q$  & $\overline{Q}$ \\
+            \hline
+                                      & 0              & 0              & 1    & 1              \\
+            $Set \rightarrow Q = 1$   & 0              & 1              & 1    & 0              \\
+            $Reset \rightarrow Q = 0$ & 1              & 0              & 0    & 1              \\
+            $Hold$                    & 1              & 1              & Hold & Hold           \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+\end{figure}
+
+Since it is a NAND-based latch, the inputs are active low, meaning that a low signal (0) will trigger the corresponding action (Set or Reset).
+
+\subsubsection{SR Latch with Control Input}
+
+A SR latch with a control input (Enable or $C$) is a modified version of the basic SR latch that includes an additional input to control when the latch can change its state. The Enable input ($C$) allows the latch to respond to the Set and Reset inputs only when it is high (1).
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.6\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_jdvZQqTLpC.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.35\textwidth}
+        \centering
+        \begin{tabular}[t]{cccc}
+            $C$ & $S$ & $R$ & $Q$  \\
+            \hline
+            0   & x   & x   & Hold \\
+            1   & 0   & 0   & Hold \\
+            1   & 0   & 1   & 0    \\
+            1   & 1   & 0   & 1    \\
+            1   & 1   & 1   & 1    \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+\end{figure}
+
+The fact that we use NAND gates with the Enable input ($C$) means that the $S$ and $R$ inputs are now active high as they are being inverted by those NAND gates.
+
+\subsubsection{D-type Latch}
+
+A D-type latch, also known as a data latch, is a type of SR latch that has a single data input ($D$) and an enable input ($Clk$). The D-type latch captures the value of ($D$) when ($Clk$) is high (1) and holds that value when ($Clk$) is low (0).
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.6\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_6MgnyOafdj.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.35\textwidth}
+        \centering
+        \begin{tabular}[t]{cccc}
+            $Clk$ & $D$ & $Q$  & $\overline{Q}$ \\
+            \hline
+            0     & x   & Hold & Hold           \\
+            1     & 1   & 1    & 0              \\
+            1     & 0   & 0    & 1              \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+\end{figure}
+
+Here again, since we are using NAND gates with $Clk$, the data input ($D$) is active high, meaning that a Set action occurs when $D$ is 1 and a Reset action occurs when $D$ is 0, but only when the $Clk$ is high.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.25\textwidth}
+        \centering
+        \captionsetup{justification=centering}
+        \includegraphics[width=\textwidth]{images/pdfeditor_08dtkkZcIM.png}
+        \caption{Symbol for D-type Latch \\ (Active High)}
+        \label{fig:d_latch_symbol}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{D-type Latch with NOR gates}
+
+A D-type latch can also be implemented using NOR gates instead of NAND gates. In this configuration, the data input ($D$) is active low, meaning that a Set action occurs when $D$ is 0 and a Reset action occurs when $D$ is 1, but only when the $Clk$ is low.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.6\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_uWHlHFwbl4.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.35\textwidth}
+        \centering
+        \begin{tabular}[t]{cccc}
+            $Clk$ & $D$ & $Q$  & $\overline{Q}$ \\
+            \hline
+            1     & x   & Hold & Hold           \\
+            0     & 1   & 0    & 1              \\
+            0     & 0   & 1    & 0              \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.25\textwidth}
+        \centering
+        \captionsetup{justification=centering}
+        \includegraphics[width=\textwidth]{images/pdfeditor_HjFMuXqt8o.png}
+        \caption{Symbol for D-type Latch \\ (Active Low)}
+        \label{fig:d_latch_symbol_nor}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{D-type Latch with Asynchronous Preset/Clear}
+
+A D-type latch with asynchronous preset and clear inputs is a modified version of the basic D-type latch that includes additional inputs for presetting and clearing the output. The preset input ($\overline{Preset}$) when low sets the output ($Q$) to 1, while the clear input ($\overline{Clear}$) when low resets the output ($Q$) to 0. These inputs are asynchronous, meaning they can change the state of the latch independently of the clock signal.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_qHAg5G245A.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \begin{tabular}[t]{cccccc}
+            $\overline{Preset}$ & $\overline{Clear}$ & $Clk$ & $D$ & $Q$ & $\overline{Q}$ \\
+            \hline
+            0                   & 1                  & x     & x   & 1   & 0              \\
+            1                   & 0                  & x     & x   & 0   & 1              \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+\end{figure}
+
+Two main rules for the asynchronous inputs:
+\begin{itemize}
+    \setlength{\itemsep}{0em}
+    \item Both $\overline{Preset}$ and $\overline{Clear}$ should not be active (low) at the same time, as this would create an invalid state where both $Q$ and $\overline{Q}$ are 1.
+    \item Both $\overline{Preset}$ and $\overline{Clear}$ should be inactive (high) when the $Clk$ is active, allowing the latch to operate normally.
+\end{itemize}
+
+\subsection{D-type Master-Slave Flip-flop}
+
+\subsubsection{Negative-Edge-Triggered D-type Master-Slave Flip-flop}
+
+A negative-edge-triggered D-type master-slave flip-flop is a type of flip-flop which output only changes immediately on the falling edge of the clock signal ($Clk$). It consists of two D-type latches connected in series, where the first latch (master) captures the input data on the rising edge of the $Clk$, and the second latch (slave) captures the output of the master latch on the falling edge of the $Clk$.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.75\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_o9ym4wvDud.png}
+        \caption{Negative-Edge-Triggered D-type Master-Slave Flip-flop}
+        \label{fig:negative_edge_flip_flop}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Positive-Edge-Triggered D-type Master-Slave Flip-flop}
+
+A positive-edge-triggered D-type master-slave flip-flop is a type of flip-flop which output only changes immediately on the rising edge of the clock signal ($Clk$). It consists of two D-type latches connected in series, where the first latch (master) captures the input data on the falling edge of the $Clk$, and the second latch (slave) captures the output of the master latch on the rising edge of the $Clk$. Its behavior is the opposite of the negative-edge-triggered version.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.75\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_Kes0myamxy.png}
+        \caption{Positive-Edge-Triggered D-type Master-Slave Flip-flop}
+        \label{fig:positive_edge_flip_flop}
+    \end{minipage}
+\end{figure}
+
+\subsection{Circuit Graphics Symbols}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/Lecture A.6 Sequential Circuits Image[21].jpg}
+        \caption{Latches Symbols}
+        \label{fig:latches_symbols}
+    \end{minipage}
+    \vspace{0.05\textwidth}\\
+    \begin{minipage}{0.35\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/Lecture A.6 Sequential Circuits Image[21-1].jpg}
+        \caption{Flip-Flops Symbols}
+        \label{fig:flip_flops_symbols}
+    \end{minipage}
+\end{figure}
+
+\subsection{Circuit Diagram, Logic Equations and State Tables}
+
+We have this circuit with two inputs ($X$) and ($Clock$), two rising-edge-triggered D-type flip-flops and five outputs ($A$, $\overline{A}$, $B$, $\overline{B}$, and $Y$):
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.75\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_5AUvI202XG.png}
+        \caption{Circuit Diagram of a Sequential Circuit with Two D-type Flip-flops}
+        \label{fig:sequential_circuit_diagram}
+    \end{minipage}
+\end{figure}
+
+From this circuit diagram, we can derive the logic equations for the next state of the flip-flops and the output $Y$:
+\begin{align*}
+    A_{next} & = D_A = A \cdot X + B \cdot X \\
+    B_{next} & = D_B = \overline{A} \cdot X  \\
+    Y        & = (A + B) \cdot X
+\end{align*}
+
+We can also construct the state table for this sequential circuit, which lists all possible combinations of the current states of $A$ and $B$, the input $X$, the resulting next states and output $Y$:
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccccc}
+        \hline
+        $A$ & $B$ & $X$ & $A_{next}$ & $B_{next}$ & $Y$ \\
+        \hline
+        0   & 0   & 0   & 0          & 0          & 0   \\
+        0   & 0   & 1   & 0          & 1          & 0   \\
+        0   & 1   & 0   & 0          & 0          & 1   \\
+        0   & 1   & 1   & 1          & 1          & 0   \\
+        1   & 0   & 0   & 0          & 0          & 1   \\
+        1   & 0   & 1   & 1          & 0          & 0   \\
+        1   & 1   & 0   & 0          & 0          & 1   \\
+        1   & 1   & 1   & 1          & 0          & 0   \\
+        \hline
+    \end{tabular}
+    \caption{State Table for the Sequential Circuit}
+    \label{tab:state_table}
+\end{table}
+
+\section{Lecture A.7 Sequential Circuit Design: Finite State Machines}
+
+Finite State Machines (FSMs) are a mathematical model of computation used to design both computer programs and sequential logic circuits. A set of memory elements (flip-flops) is used to store the present state, and combinational logic is used to determine the next state and output based on the present state and inputs.
+
+\subsection{Architecture of FSM}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_buM7Ka5RzU.png}
+        \caption{Architecture of a Finite State Machine}
+        \label{fig:fsm_architecture}
+    \end{minipage}
+\end{figure}
+
+% In this diagram, $D$ are the inputs to the flip-flops that store the state of the FSM, $Q$ are outputs that represent the present state of the FSM. The combinational logic block determines the next state ($D$) and output based on the present state ($Q$) and inputs.
+
+In this diagram, the next state is on the side of $D$ inputs because, the next state is determined by the combinational logic and is fed into the flip-flops, which then update their state on the clock edge. It would have been strange to put the next state on the side of $Q$ outputs since $Q$ basically copies the state from $D$ on the clock edge.
+
+\subsubsection{Synchronous and Asynchronous FSMs}
+
+There are two main types of FSMs based on how they handle state transitions:
+\begin{itemize}
+    \setlength{\itemsep}{0em}
+    \item Synchronous FSMs: All state transitions occur in sync with a clock signal. The next state is determined by the present state and inputs at the moment of the clock edge.
+    \item Asynchronous FSMs: State transitions can occur at any time, without waiting for a clock signal. The next state is determined immediately after the change in the inputs or in the present state.
+\end{itemize}
+
+\subsection{Types of FSMs}
+
+FSMs can also be classified based on how the outputs are generated:
+\begin{itemize}
+    \setlength{\itemsep}{0em}
+    \item Mealy FSM: The outputs depend on both the present state and the inputs. The output can change immediately in response to changes in the inputs, even if the state does not change.
+    \item Moore FSM: The outputs depend only on the present state. The output is constant for a given state, regardless of the inputs.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.55\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_AKK0T4B5ZE.png}
+        \caption{Mealy and Moore FSMs}
+        \label{fig:mealy_moore_fsms}
+    \end{minipage}
+\end{figure}
+
+\subsection{Examples of FSM Design}
+
+\subsubsection{Example 1: Simple Sequential Circuit}
+
+In this example, there are no external inputs and the sequencer should cycle through the states S0, S1, S5, S7, S6, S2 and back to S1. Each state is represented by a 3-bit binary number.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.65\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_Njjeu8hyRM.png}
+        \caption{State Transition Diagram}
+        \label{fig:state_transition_diagram}
+    \end{minipage}
+\end{figure}
+
+Then we can derive the state transition table from the state transition diagram:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cc|cc}
+        \multicolumn{2}{c}{Present State} & \multicolumn{2}{c}{Next State} \\
+        \hline
+         & $Q_2$$Q_1$$Q_0$ & & $D_2$$D_1$$D_0$ \\
+        \hline
+        S0 & 000 & S1 & 001 \\
+        S1 & 001 & S5 & 101 \\
+        S2 & 010 & S1 & 001 \\
+        S3 & 011 & X  & XXX \\
+        S4 & 100 & X  & XXX \\
+        S5 & 101 & S7 & 111 \\
+        S6 & 110 & S2 & 010 \\
+        S7 & 111 & S6 & 110 \\
+        \hline
+    \end{tabular}
+    \caption{State Transition Table}
+    \label{tab:state_transition_table}
+\end{table}
+
+Next we can derive the logic equations for the next state of each flip-flop using Karnaugh maps:
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.65\textwidth}
+        \centering
+        \begin{karnaugh-map}[4][2][1][$Q_0$][$Q_1$][$Q_2$]
+            \minterms{1,5,7} % cells with 1
+            \maxterms{0,2,6} % cells with 0
+            \autoterms[X] % cells with don't care
+            \implicant{1}{7}
+        \end{karnaugh-map}
+        \caption{Karnaugh Map for $D_2$}
+        \label{fig:karnaugh_map_d2}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.30\textwidth}
+        \centering
+        \[\boxed{D_2 = Q_0}\]
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.65\textwidth}
+        \centering
+        \begin{karnaugh-map}[4][2][1][$Q_0$][$Q_1$][$Q_2$]
+            \minterms{5,6,7}
+            \maxterms{0,1,2}
+            \autoterms[X]
+            \implicant{4}{6}
+        \end{karnaugh-map}
+        \caption{Karnaugh Map for $D_1$}
+        \label{fig:karnaugh_map_d1}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.30\textwidth}
+        \centering
+        \[\boxed{D_1 = Q_2}\]
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.65\textwidth}
+        \centering
+        \begin{karnaugh-map}[4][2][1][$Q_0$][$Q_1$][$Q_2$]
+            \minterms{0,1,2,5}
+            \maxterms{6,7}
+            \autoterms[X]
+            \implicant{0}{2}
+            \implicant{0}{5}
+        \end{karnaugh-map}
+        \caption{Karnaugh Map for $D_0$}
+        \label{fig:karnaugh_map_d0}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.30\textwidth}
+        \centering
+        \[\boxed{D_0 = \overline{Q_2} + \overline{Q_1} = \overline{Q_2 \cdot Q_1}}\]
+    \end{minipage}
+\end{figure}
+
+After that, we can draw the logic circuit for the FSM using the derived logic equations:
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_aiGE9cqxkD.png}
+        \caption{Logic Circuit for the FSM}
+        \label{fig:fsm_logic_circuit}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Example 2: More Complex Moore FSM}
+
+In this example, we have a Moore FSM which has four states ($S0$, $S1$, $S2$, $S3$), where $Q_1$ and $Q_0$ represent the present state and $D_1$ and $D_0$ represent the next state after the inputs $A$ and $B$ are provided.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_9xI80R0U0f.png}
+        \caption{State Transition Diagram for a Moore FSM}
+        \label{fig:moore_fsm_state_transition_diagram}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.55\textwidth}
+        \centering
+        \begin{tabular}{c|c|c|c}
+             & Present State & Inputs & Next State \\
+            \hline
+             & $Q_1$$Q_0$ & $A$$B$ & $D_1$$D_0$ \\
+            \hline
+            S0 & 00 & 00 & 01 \\
+            S0 & 00 & 01 & 01 \\
+            S0 & 00 & 10 & 11 \\
+            S0 & 00 & 11 & 11 \\
+            S1 & 01 & 00 & 10 \\
+            S1 & 01 & 01 & 10 \\
+            S1 & 01 & 10 & 11 \\
+            S1 & 01 & 11 & 11 \\
+            S2 & 10 & 00 & 10 \\
+            S2 & 10 & 01 & 01 \\
+            S2 & 10 & 10 & 11 \\
+            S2 & 10 & 11 & 11 \\
+            S3 & 11 & 00 & 01 \\
+            S3 & 11 & 01 & 11 \\
+            S3 & 11 & 10 & 10 \\
+            S3 & 11 & 11 & 11 \\
+            \hline
+        \end{tabular}
+        \caption{State Transition Table for the Moore FSM}
+        \label{tab:moore_fsm_state_transition_table}
+    \end{minipage}
+\end{figure}
+
+Next, we can derive the logic equations for the next state of each flip-flop using Karnaugh maps:
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.55\textwidth}
+        \centering
+        \begin{karnaugh-map}[4][4][1][$B$][$A$][$Q_0$][$Q_1$]
+            \maxterms{0,1,9,12}
+            \autoterms[1]
+            \implicant{3}{10}
+            \implicant{4}{6}
+            \implicant{5}{15}
+            \implicantedge{8}{8}{10}{10}
+        \end{karnaugh-map}
+        \caption{Karnaugh Map for $D_1$}
+        \label{fig:karnaugh_map_d1_example2}
+    \end{minipage}
+    \vspace{0.05\textwidth}\\
+    \begin{minipage}{0.65\textwidth}
+        \centering
+        \[\boxed{D_1 = A + \overline{Q1} \cdot Q0 + Q0 \cdot B + Q1 \cdot \overline{Q0} \cdot \overline{B}}\]
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.55\textwidth}
+        \centering
+        \begin{karnaugh-map}[4][4][1][$B$][$A$][$Q_0$][$Q_1$]
+            \maxterms{4,5,8,14}
+            \autoterms[1]
+            \implicant{0}{2}
+            \implicant{3}{6} 
+            \implicant{12}{13}
+            \implicant{13}{11}
+            \implicantedge{3}{2}{11}{10}
+        \end{karnaugh-map}
+        \caption{Karnaugh Map for $D_0$}
+        \label{fig:karnaugh_map_d0_example2}
+    \end{minipage}
+    \vspace{0.05\textwidth}\\
+    \begin{minipage}{0.65\textwidth}
+        \centering
+        \[\boxed{D_0 = \overline{Q1} \cdot \overline{Q0} + \overline{Q1} \cdot A + \overline{Q0} \cdot A + Q1 \cdot B + Q1 \cdot Q0 \cdot \overline{A}}\]
+    \end{minipage}
+\end{figure}
+
+\section{Lecture A.8 Sequential Circuit Design: Examples of FSMs}
+
+\subsection{Moore and Mealy Machine Example}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_AKK0T4B5ZE.png}
+        \caption{Mealy and Moore FSMs (see Figure \ref{fig:mealy_moore_fsms})}
+    \end{minipage}
+\end{figure}
+
+Task: Design a state machine that outputs 1 if it detects the sequence "11" on the input, but outputs 0 otherwise.
+
+\subsubsection{Moore Machine Design}
+
+In a Moore machine, the output depends only on the present state. Inputs can change the state, but the output is bound to the present state. We can design a Moore machine with four states: $Start$ (initial state), $Got1$ (after detecting the first '1'), $Got2$ (after detecting the second '1') and $Hold$ (after detecting the sequence '11'). The output will be 1 only in the $Got2$ state, and 0 in all other states.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_hsBzQi0mQF.png}
+        \caption{State Transition Diagram for the Moore Machine}
+        \label{fig:moore_machine_state_transition_diagram}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.55\textwidth}
+        \centering
+        \begin{tabular}{c|c|c|c|c}
+            \hline
+             & \shortstack{Present\\State} & Input & Output & \shortstack{Next\\State} \\
+            \hline
+             & $Q_1$$Q_0$ & $A$ & $Z$ & $D_1$$D_0$ \\
+            \hline
+            Start & 00 & 0 & 0 & 00 \\
+            Start & 00 & 1 & 0 & 01 \\
+            Got1 & 01 & 0 & 0 & 00 \\
+            Got1 & 01 & 1 & 0 & 10 \\
+            Got2 & 10 & 0 & 1 & 00 \\
+            Got2 & 10 & 1 & 1 & 11 \\
+            Hold & 11 & 0 & 0 & 00 \\
+            Hold & 11 & 1 & 0 & 11 \\
+            \hline
+        \end{tabular}
+        \caption{State Transition Table for the Moore Machine}
+        \label{tab:moore_machine_state_transition_table}
+    \end{minipage}
+\end{figure}
+
+Now we can derive the logic equations for the output ($Z$) and the next state of each flip-flop ($D_1$ and $D_0$) and then draw the logic circuit for the Moore machine:
+
+\begin{figure}[H]
+    \begin{minipage}{0.5\textwidth}
+        \begin{align*}
+            Z &= Q_1 \cdot \overline{Q_0} \\
+            D_1 &= \overline{Q_1} \cdot Q_0 \cdot A + Q_1 \cdot \overline{Q_0} \cdot A + Q_1 \cdot Q_0 \cdot A \\
+            &= Q_0 \cdot A + Q_1 \cdot A \\
+            D_0 &= \overline{Q_1} \cdot \overline{Q_0} \cdot A + Q_1 \cdot \overline{Q_0} \cdot A + Q_1 \cdot Q_0 \cdot A \\
+            &= \overline{Q_0} \cdot A + Q_1 \cdot A
+        \end{align*}
+        \captionof{figure}{Logic Equations for the Moore Machine}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_tGivJEEe1Y.png}
+        \caption{Logic Circuit for the Moore Machine}
+        \label{fig:moore_machine_logic_circuit}
+    \end{minipage}
+\end{figure}
+
+Here, the output $Z$ is 1 only in state $Got2$ (10) and is 0 in all other states. The output only depends on the present state.
+
+\subsubsection{Mealy Machine Design}
+
+In a Mealy machine, the output depends on both the present state and the input. Inputs can change the state, and the output is determined by the combination of the present state and the input. We can design a Mealy machine with three states: $Start$ (initial state), $Got1$ (after detecting the first '1') and $Got2$ (after detecting the sequence '11'). The output will be 1 when the machine is in state $Got1$ and the input is '1', and 0 in all other cases.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_nawW5h3nvE.png}
+        \caption{State Transition Diagram for the Mealy Machine}
+        \label{fig:mealy_machine_state_transition_diagram}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.55\textwidth}
+        \centering
+        \begin{tabular}{c|c|c|c|c}
+             & \shortstack{Present\\State} & Input & Output & \shortstack{Next\\State} \\
+            \hline
+             & $Q_1$$Q_0$ & $A$ & $Z$ & $D_1$$D_0$ \\
+            \hline
+            Start & 00 & 0 & 0 & 00 \\
+            Start & 00 & 1 & 0 & 10 \\
+            Got1 & 10 & 0 & 0 & 00 \\
+            Got1 & 10 & 1 & 1 & 11 \\
+            Got2 & 11 & 0 & 0 & 00 \\
+            Got2 & 11 & 1 & 0 & 11 \\
+            \hline
+        \end{tabular}
+        \caption{State Transition Table for the Mealy Machine}
+        \label{tab:mealy_machine_state_transition_table}
+    \end{minipage}
+\end{figure}
+
+Now we can derive the logic equations for the output ($Z$) and the next state of each flip-flop ($D_1$ and $D_0$) and then draw the logic circuit for the Mealy machine:
+
+\begin{figure}[H]
+    \begin{minipage}{0.5\textwidth}
+        \begin{align*}
+            Z &= Q_1 \cdot \overline{Q_0} \cdot A \\
+            D_1 &= \overline{Q_1} \cdot \overline{Q_0} \cdot A 
+            + Q_1 \cdot \overline{Q_0} \cdot A 
+            + Q_1 \cdot Q_0 \cdot A \\
+            &= \overline{Q_0} \cdot A + Q_1 \cdot A \\
+            D_0 &= Q_1 \cdot \overline{Q_0} \cdot A 
+            + Q_1 \cdot Q_0 \cdot A \\
+            &= Q_1 \cdot A
+        \end{align*}
+        \captionof{figure}{Logic Equations for the Mealy Machine}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_3Jf5IpU5j8.png}
+        \caption{Logic Circuit for the Mealy Machine}
+        \label{fig:mealy_machine_logic_circuit}
+    \end{minipage}
+\end{figure}
+
+Here, the output $Z$ is 1 only when the machine is in state $Got1$ (10) and the input $A$ is 1. The output depends on both the present state and the input.
+
+\subsection{FSM for Sequence Recognition Example: Predictive Texting}
+
+\subsubsection{Design Overview}
+
+For predictive texting usually a program checks the input from the user and tries to predict if the word being typed is a valid word.
+
+Task: Design a Moore machine that will recognize valid sequences of letters based on the input from two keys (key1 and key2). The FSM will output "good" if it detects any of the valid sequences that form words.
+
+Assume, that some sequences from two keys produce valid words. We will use a single bit inputs to represent key states as follows: key1 is 1 and key2 is 0. The valid sequences and their corresponding binary representations are:
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccc}
+        \hline
+        Input 1 & Input 2 & Input 3 & Binary \\
+        \hline
+        key1    & key1    & key1    & 111 \\
+        key1    & key1    & key2    & 110 \\
+        key2    & key1    & key1    & 011 \\
+        key2    & key1    & key2    & 010 \\
+        \hline
+    \end{tabular}
+    \caption{Valid Sequences for Predictive Texting}
+\end{table}
+
+\subsubsection{State Transition Diagram and Table}
+
+Now we can design the state transition diagram and table for the Moore machine that recognizes these valid sequences.
+
+\begin{figure}[H]
+    \centering
+        \begin{minipage}{0.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_AKK0T4B5ZE_moore.png}
+        \caption{Moore FSM}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.43\textwidth}
+        \centering
+        \begin{tabular}{cccc}
+            \hline
+            \shortstack{Present\\State} & \shortstack{Input\\(key)} & \shortstack{Output\\(good)} & \shortstack{Next\\State} \\
+            \hline
+            Get1   & 0  & 0  & Get2b \\
+            Get1   & 1  & 0  & Get2a \\
+            \hline
+            Get2a  & 0  & 0  & Get3b \\
+            Get2a  & 1  & 0  & Get3a \\
+            Get2b  & 0  & 0  & Get3d \\
+            Get2b  & 1  & 0  & Get3c \\
+            \hline
+            Get3a  & 0  & 0  & Word \\
+            Get3a  & 1  & 0  & Word \\
+            Get3b  & 0  & 0  & Not \\
+            Get3b  & 1  & 0  & Not \\
+            Get3c  & 0  & 0  & Word \\
+            Get3c  & 1  & 0  & Word \\
+            Get3d  & 0  & 0  & Not \\
+            Get3d  & 1  & 0  & Not \\
+            \hline
+            Word   & X  & 1  & Get1 \\
+            Not    & X  & 0  & Get1 \\
+            \hline
+        \end{tabular}
+        \caption{State Transition Table for Predictive Texting FSM}
+        \label{tab:predictive_texting_fsm_state_transition_table}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.55\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_tbVkaTQDBE.png}
+        \caption{State Transition Diagram for Predictive Texting FSM}
+        \label{fig:predictive_texting_fsm_state_transition_diagram}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Optimization of State Transition Table}
+
+Now we can optimize the state transition table. It can be observed that the states Get3a, Get3b, Get3c and Get3d lead to the same state regardless of their input, so we can combine them:
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tabular}{cccc}
+            \hline
+            \shortstack{Present\\State} & \shortstack{Input\\(key)} & \shortstack{Output\\(good)} & \shortstack{Next\\State} \\
+            \hline
+            Get1   & 0  & 0  & Get2b \\
+            Get1   & 1  & 0  & Get2a \\
+            \hline
+            Get2a  & 0  & 0  & Get3b \\
+            Get2a  & 1  & 0  & Get3a \\
+            Get2b  & 0  & 0  & Get3d \\
+            Get2b  & 1  & 0  & Get3c \\
+            \hline
+            Get3a  & X  & 0  & Word \\
+            Get3b  & X  & 0  & Not \\
+            Get3c  & X  & 0  & Word \\
+            Get3d  & X  & 0  & Not \\
+            \hline
+            Word   & X  & 1  & Get1 \\
+            Not    & X  & 0  & Get1 \\
+            \hline
+        \end{tabular}
+        \caption{State Transition Table for Predictive Texting FSM (Optimized)}
+        \label{tab:predictive_texting_fsm_state_transition_table_optimized}
+    \end{minipage}
+\end{figure}
+
+We can further optimize the state transition table by combining states Get2a and Get2b, Get3a and Get3c, Get3b and Get3d, since they lead to the same next states. Furthermore, we can combine the two Get1 states:
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tabular}{cccc}
+            \hline
+            \shortstack{Present\\State} & \shortstack{Input\\(key)} & \shortstack{Output\\(good)} & \shortstack{Next\\State} \\
+            \hline
+            Get1    & X  & 0  & Get2ab \\
+            \hline
+            Get2ab  & 0  & 0  & Get3bd \\
+            Get2ab  & 1  & 0  & Get3ac \\
+            \hline
+            Get3ac  & X  & 0  & Word \\
+            Get3bd  & X  & 0  & Not \\
+            \hline
+            Word    & X  & 1  & Get1 \\
+            Not     & X  & 0  & Get1 \\
+            \hline
+        \end{tabular}
+        \caption{State Transition Table for Predictive Texting FSM (Fully Optimized)}
+        \label{tab:predictive_texting_fsm_state_transition_table_fully_optimized}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.30\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_XltHXmoghl.png}
+        \caption{State Transition Diagram for Predictive Texting FSM (Fully Optimized)}
+        \label{fig:predictive_texting_fsm_state_transition_diagram_fully_optimized}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{State Assignment}
+
+Now we need to assign binary values to the states in a way that minimizes the number of bit changes (state locus) to reduce the complexity of the logic circuit.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \begin{karnaugh-map}[4][2][1][$Q_0$][$Q_1$][$Q_2$]
+            \manualterms{
+                \scalebox{0.8}{Get1},\scalebox{0.8}{Get2ab},
+                \scalebox{0.8}{Not},\scalebox{0.8}{Get3bd},
+                \scalebox{0.8}{Word},\scalebox{0.8}{Get3ac}}
+        \end{karnaugh-map}
+        \caption{State Assignment for Predictive Texting FSM}
+        \label{fig:predictive_texting_fsm_state_assignment}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tabular}{r@{$\;\rightarrow\;$}l c}
+            \hline
+            \multicolumn{2}{c}{Transition} & Bit Changes \\
+            \hline
+            $Get1$   & $Get2ab$ & \multirow{2}{*}{1} \\
+            $000$    & $001$    & \\
+            \hline
+            $Get2ab$ & $Get3ac$ & \multirow{2}{*}{1} \\
+            $001$    & $101$    & \\
+            \hline
+            $Get2ab$ & $Get3bd$ & \multirow{2}{*}{1} \\
+            $001$    & $011$    & \\
+            \hline
+            $Get3ac$ & $Word$   & \multirow{2}{*}{1} \\
+            $101$    & $100$    & \\
+            \hline
+            $Get3bd$ & $Not$    & \multirow{2}{*}{1} \\
+            $011$    & $010$    & \\
+            \hline
+            $Word$   & $Get1$   & \multirow{2}{*}{1} \\
+            $100$    & $000$    & \\
+            \hline
+            $Not$    & $Get1$   & \multirow{2}{*}{1} \\
+            $010$    & $000$    & \\
+            \hline\hline
+            \multicolumn{2}{c}{Total} & 7 \\
+            \hline
+        \end{tabular}
+        \caption{State Locus for Predictive Texting FSM}
+        \label{tab:predictive_texting_fsm_state_locus}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{State Transition Table and Logic Equations}
+
+Now we can construct the state transition table with the assigned binary values and derive the logic equations for the next state of each flip-flop and the output:
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.75\textwidth}
+        \centering
+        \begin{tabular}{cccccc}
+            \hline
+            \shortstack{Present\\State} & \shortstack{PS Code\\$Q_2Q_1Q_0$} & \shortstack{Input\\(key)} & \shortstack{Output\\(good)} & \shortstack{Next\\State} & \shortstack{NS Code\\$D_2D_1D_0$} \\
+            \hline
+            Get1 & 000 & X  & 0  & Get2ab & 001 \\
+            Get2ab & 001 & 0  & 0  & Get3bd & 011 \\
+            Get2ab & 001 & 1  & 0  & Get3ac & 101 \\
+            Get3ac & 101 & X  & 0  & Word & 100 \\
+            Get3bd & 011 & X  & 0  & Not & 010 \\
+            Word & 100 & X  & 1  & Get1 & 000 \\
+            Not & 010 & X  & 0  & Get1 & 000 \\
+            \hline
+        \end{tabular}
+        \caption{State Transition Table with Binary State Assignment}
+        \label{tab:predictive_texting_fsm_state_transition_table_binary}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.75\textwidth}
+        \centering
+        \begin{align*}
+            good &= Q_2 \cdot \overline{Q_1} \cdot \overline{Q_0} \\
+            D_2 &= \left(\overline{Q_2} \cdot \overline{Q_1} \cdot Q_0 \cdot key\right) + \left(Q_2 \cdot \overline{Q_1} \cdot Q_0\right) \\
+            D_1 &= \left(\overline{Q_2} \cdot \overline{Q_1} \cdot Q_0 \cdot \overline{key}\right) + \left(\overline{Q_2} \cdot Q_1 \cdot Q_0\right) \\
+            D_0 &= \left(\overline{Q_2} \cdot \overline{Q_1} \cdot \overline{Q_0}\right) + \left(\overline{Q_2} \cdot \overline{Q_1} \cdot Q_0 \cdot \overline{key}\right) + \left(\overline{Q_2} \cdot \overline{Q_1} \cdot Q_0 \cdot key\right) \\
+            &= \left(\overline{Q_2} \cdot \overline{Q_1} \cdot \overline{Q_0}\right) + \left(\overline{Q_2} \cdot \overline{Q_1} \cdot Q_0\right) = \overline{Q_2} \cdot \overline{Q_1}
+        \end{align*}
+        \caption{Logic Equations for the Predictive Texting FSM}
+        \label{fig:predictive_texting_fsm_logic_equations}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Logic Circuit}
+
+Finally, we can draw the logic circuit for the predictive texting FSM using the derived logic equations:
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_TIFtR2VKr6.png}
+        \caption{Logic Circuit for the Predictive Texting FSM}
+        \label{fig:predictive_texting_fsm_logic_circuit}
+    \end{minipage}
+\end{figure}
+
+\section{Lecture A.9 Sequential Circuit Design: Examples of FSMs (Cont.)}
+
+\subsection{Complex FSM for Batch Mixing System Control Example}
+
+\subsubsection{Design Overview}
+
+In this example, we will design a complex FSM for controlling a batch mixing system. The process for mixing involves multiple steps:
+\begin{itemize}
+    \setlength{\itemsep}{0em}
+    \item Initialize process.
+    \item Add first liquid to defined level in tank.
+    \item Add second liquid to defined level in tank.
+    \item Add third liquid to defined level in tank (if appropriate).
+    \item Mix until timer counts down to zero.
+    \item Empty tank.
+    \item Return to start.
+    \item Immediately return to initial state if “stop” selected
+\end{itemize}
+
+We will define inputs and outputs for the FSM as follows:
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.75\textwidth}
+        \centering
+        \begin{tabular}{ccc}
+            \hline
+            Input & Meaning of 1 & Meaning of 0 \\
+            \hline
+            NI & 3 ingredients & 2 ingredients \\
+            Start & Start process & Do not start process \\
+            Stop & Stop process & Do not stop process \\
+            L0 & Tank empty & Tank not empty \\
+            L1 & Tank filled to level 1 & Tank not filled to level 1 \\
+            L2 & Tank filled to level 2 & Tank not filled to level 2 \\
+            L3 & Tank filled to level 3 & Tank not filled to level 3 \\
+            TZ & Timer at zero & Timer not at zero \\
+            \hline
+        \end{tabular}
+        \caption{Inputs for Batch Mixing System Control FSM}
+        \label{tab:batch_mixing_fsm_inputs}
+    \end{minipage}
+    \vspace{0.05\textwidth}\\
+    \begin{minipage}{0.75\textwidth}
+        \centering
+        \begin{tabular}{ccc}
+            \hline
+            Output & Meaning of 1 & Meaning of 0 \\
+            \hline
+            MX & Mixer on & Mixer off \\
+            PST* & Preset timer & Do not preset timer \\
+            TM* & Timer on & Timer off \\
+            V1 & Valve open for liquid 1 & Valve closed for liquid 1 \\
+            V2 & Valve open for liquid 2 & Valve closed for liquid 2 \\
+            V3 & Valve open for liquid 3 & Valve closed for liquid 3 \\
+            VE & Output valve open & Output valve closed \\
+            \hline
+        \end{tabular}
+        \caption{Outputs for Batch Mixing System Control FSM}
+        \label{tab:batch_mixing_fsm_outputs}
+    \end{minipage}
+\end{figure}
+
+Note: The asterisks (*) indicate Mealy outputs, which depend on both the present state and the input. The other outputs are Moore outputs, which depend only on the present state.
+
+\subsubsection{State Transition Diagram}
+
+Now we can design the state transition diagram for the batch mixing system control FSM based on the defined inputs, outputs and process steps.
+
+However, since the FSM is complex (we have 8 inputs and 7 outputs) we will show only transition conditions instead of inputs and we will not show all the outputs, but only those that are "true" in each state.
+
+We will draw the state transition diagram with 5 states: Init, Fill\_1, Fill\_2, Fill\_3, Mix and Empty:
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.85\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_PI9iBjl2P0.png}
+        \caption{State Transition Diagram for Batch Mixing System Control FSM}
+        \label{fig:batch_mixing_fsm_state_transition_diagram}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{State Transition Table}
+
+Next, we can construct the state transition table for the batch mixing system control FSM based on the state transition diagram.
+
+Again, instead of having a column for inputs we will have "transition conditions" and instead of having a column showing all outputs we only show those that are "true":
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \shortstack{Present\\State} & \shortstack{State Code\\$Q_2Q_1Q_0$} & \shortstack{Transition\\Condition} & \shortstack{True\\Outputs} & \shortstack{Next\\State} & \shortstack{State code\\$D_2D_1D_0$} \\
+    \hline
+    Init & 000 &  &  &  &  \\
+         &     & $\overline{start} + stop$ &  & Init & 000 \\
+         &     & $start \cdot \overline{stop}$ &  & Fill\_1 & 001 \\
+    \hline
+    Fill\_1 & 001 &  & V1 &  &  \\
+            &     & $stop$ &  & Init & 000 \\
+            &     & $\overline{L1} \cdot \overline{stop}$ &  & Fill\_1 & 001 \\
+            &     & $L1 \cdot \overline{stop}$ &  & Fill\_2 & 010 \\
+    \hline
+    Fill\_2 & 010 &  & V2 &  &  \\
+            &     & $stop$ &  & Init & 000 \\
+            &     & $\overline{L2} \cdot \overline{stop}$ &  & Fill\_2 & 010 \\
+            &     & $L2 \cdot \overline{NI} \cdot \overline{stop}$ & PST* & Mix & 100 \\
+            &     & $L2 \cdot NI \cdot \overline{stop}$ &  & Fill\_3 & 011 \\
+    \hline
+    Fill\_3 & 011 &  & V3 &  &  \\
+            &     & $stop$ &  & Init & 000 \\
+            &     & $\overline{L3} \cdot \overline{stop}$ &  & Fill\_3 & 011 \\
+            &     & $L3 \cdot \overline{stop}$ & PST* & Mix & 100 \\
+    \hline
+    Mix & 100 &  & MX &  &  \\
+        &     & $stop$ &  & Init & 000 \\
+        &     & $\overline{TZ} \cdot \overline{stop}$ & TM* & Mix & 100 \\
+        &     & $TZ \cdot \overline{stop}$ &  & Empty & 101 \\
+    \hline
+    Empty & 101 &  & VE &  &  \\
+          &     & $\overline{L0} \cdot \overline{stop}$ &  & Empty & 101 \\
+          &     & $L0 + stop$ &  & Init & 000 \\
+    \hline
+    \end{tabular}
+\end{table}
+
+\subsubsection{Logic Equations}
+
+Finally, we can derive the logic equations for the next state of each flip-flop and the outputs based on the state transition table. Due to the complexity of the FSM, we will not show the full derivation of logic equations here, but we can derive them using Boolean algebra simplification techniques.
+
+\subsubsection{Logic Equations Using One Hot Encoding}
+
+One Hot encoding is a state encoding technique where each state is represented by a binary code with only one bit set to 1 and all other bits set to 0. This can simplify the logic equations, but increases the number of flip-flops required.
+
+We can reconstruct the state transition table using One Hot encoding to show the differences:
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \shortstack{Present\\State} & \shortstack{State Code\\$q_5-q_0$} & \shortstack{Transition\\Condition} & \shortstack{True\\Outputs} & \shortstack{Next\\State} & \shortstack{State code\\$d_5-d_0$} \\
+    \hline
+    Init & 100000 &  &  &  &  \\
+         &     & $\overline{start} + stop$ &  & Init & 100000 \\
+         &     & $start \cdot \overline{stop}$ &  & Fill\_1 & 010000 \\
+    \hline
+    Fill\_1 & 010000 &  & V1 &  &  \\
+            &     & $stop$ &  & Init & 100000 \\
+            &     & $\overline{L1} \cdot \overline{stop}$ &  & Fill\_1 & 010000 \\
+            &     & $L1 \cdot \overline{stop}$ &  & Fill\_2 & 001000 \\
+    \hline
+    Fill\_2 & 001000 &  & V2 &  &  \\
+            &     & $stop$ &  & Init & 100000 \\
+            &     & $\overline{L2} \cdot \overline{stop}$ &  & Fill\_2 & 001000 \\
+            &     & $L2 \cdot \overline{NI} \cdot \overline{stop}$ & PST* & Mix & 000010 \\
+            &     & $L2 \cdot NI \cdot \overline{stop}$ &  & Fill\_3 & 000100 \\
+    \hline
+    Fill\_3 & 000100 &  & V3 &  &  \\
+            &     & $stop$ &  & Init & 100000 \\
+            &     & $\overline{L3} \cdot \overline{stop}$ &  & Fill\_3 & 000100 \\
+            &     & $L3 \cdot \overline{stop}$ & PST* & Mix & 000010 \\
+    \hline
+    Mix & 000010 &  & MX &  &  \\
+        &     & $stop$ &  & Init & 100000 \\
+        &     & $\overline{TZ} \cdot \overline{stop}$ & TM* & Mix & 000010 \\
+        &     & $TZ \cdot \overline{stop}$ &  & Empty & 000001 \\
+    \hline
+    Empty & 000001 &  & VE &  &  \\
+          &     & $\overline{L0} \cdot \overline{stop}$ &  & Empty & 000001 \\
+          &     & $L0 + stop$ &  & Init & 100000 \\
+    \hline
+    \end{tabular}
+\end{table}
+
+Again, we will not show the full derivation of logic equations using the One Hot encoding, but it can be done using Boolean algebra simplification techniques based on the state transition table. The logic equations will be simpler than those derived using binary encoding, but we will need 6 flip-flops instead of 3.
+
+\section{Lecture A.10 Timing and Metastability in Sequential Circuits / Registers}
+
+\subsection{Timing in Sequential Circuits}
+
+Timing is a critical aspect of sequential circuit design. It involves ensuring that the signals in the circuit are stable and valid at the right times to avoid errors. Key timing parameters include setup time, hold time, clock-to-Q delay and propagation delay:
+
+\begin{itemize}
+    \setlength{\itemsep}{0em}
+    \item \textbf{Setup Time}: The minimum time before the clock edge that the input signal must be stable.
+    \item \textbf{Hold Time}: The minimum time after the clock edge that the input signal must remain stable.
+    \item \textbf{Clock-to-Q Delay}: The time it takes for the output to change after the clock edge.
+    \item \textbf{Propagation Delay}: The time it takes for a signal to propagate through a combinational logic block.
+\end{itemize}
+
+If the timing requirements are not met (input signal changes too close to the clock edge), it can lead to incorrect behavior of the sequential circuit, such as metastability.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/usage-11-1_en.jpg}
+        \caption{Timing Diagram for Sequential Circuits}
+        \label{fig:timing_diagram}
+    \end{minipage}
+\end{figure}
+
+\subsection{Metastability in Sequential Circuits}
+
+Metastability occurs when a flip-flop receives an input signal that changes close to the clock edge, causing the flip-flop to enter an undefined state. This can lead to unpredictable behavior in the circuit, as the output may oscillate or take an extended time to stabilize.
+
+To mitigate metastability, designers can use techniques such as synchronizers, which involve using two flip-flops in series to allow the signal to stabilize before it is used in the rest of the circuit.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_sz07L2fYtX.png}
+        \caption{Logic for Predictive Texting FSM with Synchronizer Circuit}
+        \label{fig:predictive_texting_fsm_with_synchronizer}
+    \end{minipage}
+\end{figure}
+
+On this diagram, we can see the synchronizer circuit on the left, which consists of two flip-flops in series. The input signal ($key$) is fed into the first flip-flop, and the output of the first flip-flop ($X$) is fed into the second flip-flop. This allows a metastable state at $X$ to stabilize before being fed into the second flip-flop, as it has the whole clock cycle to do so. The output of the second flip-flop ($Y$) is then used as the input to the rest of the FSM logic.
+
+Unfortunately, this method is not foolproof, as there is still a small probability of metastability propagating through the circuit, but it can be reduced by increasing the clock period (decreasing the clock frequency).
+
+Continuing with the example of the logic circuit for the predictive texting FSM, we can state the timing requirements to ensure proper operation of the circuit:
+
+\vspace{\baselineskip}
+\noindent If:
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item Flip-flops Setup Time = $T_s$
+    \item Flip-flops Hold Time = $T_h$
+    \item Flip-flops Clock-to-Q Delay = $T_{cq}$
+    \item Clock Period = $T_{clk}$
+    \item Combinational Logic Propagation Delay = $T_{logic}$
+\end{itemize}
+
+\vspace{\baselineskip}
+\noindent Then:
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item $T_{cq} + T_{logic} > T_h$ (because the output of the flip-flop must "go" through the combinational logic for more than the hold time to ensure that the next flip-flop  does not enter a metastable state)
+    \item $T_{clk} > T_{cq} + T_{logic} + T_s$ (because the clock period must be long enough to allow the output of the flip-flop to "go" through the combinational logic ($T_{cq} + T_{logic}$ part) and stabilize before the next clock edge ($T_s$ part))
+\end{itemize}
+
+\vspace{\baselineskip}
+Metastability may be neglected in some cases. For example, say we have a state $010$ and we desire single-bit change to reach the next state $011$. In that case, we can neglect the possibility of metastability because even if the flip-flop enters a metastable state, it will either stabilize to 0, and the next state will be $010$ (which is the current state, so it will not cause an error), or it will stabilize to 1, and the next state will be $011$ (which is the desired next state).
+
+However, if we have a state $010$ and we desire two-bit change to reach the next state $001$, we cannot neglect the possibility of metastability because if flip-flops enter a metastable state, both of them may stabilize to either 0 or 1, so only one of four outcomes will lead to the correct next state $001$.
+
+\subsection{Registers}
+
+A register is a sequential circuit that can store multiple bits of information. It consists of multiple flip-flops, each storing one bit, and is used to hold data temporarily during processing. Registers can be designed using various types of flip-flops (D, JK, T) and can have different configurations (parallel load, shift register, etc.) depending on the application.
+
+\subsubsection{Basic Register}
+
+A basic register can be designed using D-type flip-flops. For example, a 4-bit register can be constructed using four D-type flip-flops, where each flip-flop stores one bit of the register. The register can have a clear signal to reset all bits to 0 and a load signal to control when to load new data into the register.
+
+\begin{figure}[H]
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_Uz0FSxImrG.png}
+        \caption{4-bit Register Logic Circuit}
+        \label{fig:4_bit_register_logic_circuit}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.25\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_VZjEu9OETI.png}
+        \caption{4-bit Register Symbol}
+        \label{fig:4_bit_register_symbol}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Register with Load Control}
+
+When the load control input is 1 (before the inverter on the figure), the register will load the data present at the inputs $D_3$, $D_2$, $D_1$ and $D_0$ into the flip-flops on the next clock edge. When the load control input is 0, the register will hold its current value regardless of the inputs. We are essentially blocking the clock signal from reaching the flip-flops when the load control input is 0.
+
+\begin{figure}[H]    
+    \centering
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_XHoIwJV83S.png}
+        \caption{Load Control Input for Register}
+        \label{fig:register_load_control}
+    \end{minipage}
+    \hfill
+    \centering
+    \begin{minipage}{0.65\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_7kOWbQ30JI.png}
+        \caption{Timing Diagram for Load Controlled Register}
+        \label{fig:load_controlled_register_timing_diagram}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Register with Enable Control}
+
+Here, logic is similar to the load control register, but instead of blocking the clock signal, we block the data inputs to the flip-flops. When the enable control input is 1, the register will load the data present at the inputs $D_3$, $D_2$, $D_1$ and $D_0$ into the flip-flops on the next clock edge. When the enable control input is 0, the register will hold its current value regardless of the inputs.
+
+\begin{figure}[H]    
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_bm0CoRVCm8.png}
+        \caption{D-type Flip-Flop with Enable Control}
+        \label{fig:d_flip_flop_with_enable_control}
+    \end{minipage}
+    \hfill
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_A8MdnF9oUA.png}
+        \caption{4-bit Register with Enable Control Logic Circuit}
+        \label{fig:4_bit_register_with_enable_control}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Register Transfer}
+
+In a digital system, register transfer refer to the movement of data between registers or between registers and other components, like memory or ALU (Arithmetic Logic Unit). The datapath is the part of the system that performs these operations, while the control unit generates the control signals to orchestrate the transfers.
+
+For example, if we have two registers A and B, and we want to transfer the contents of register A to register B, the control unit will generate a control signal to enable the output of register A and the input of register B, allowing the data to be transferred on the next clock edge.
+
+\begin{figure}[H]    
+    \centering
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_JE2zv4gGbI.png}
+        \caption{Control Unit and Datapath Interaction}
+        \label{fig:control_unit_and_datapath_interaction}
+    \end{minipage}
+\end{figure}
+
+The basic components involved in register transfer include:
+
+\begin{itemize}[noitemsep, topsep=0pt, after=\vspace{\baselineskip}]
+    \item \textbf{Multiplexers}: Used to select between different data sources for transfer.
+    \item \textbf{Decoders}: Used to generate control signals based on the operation being performed.
+    \item \textbf{Control Logic}: Ensures the correct sequence of operations for register transfers.
+\end{itemize}
+
+\subsubsection{Register Notation}
+
+Register notation provides a convenient way to describe the contents of registers and the operations performed on them without referring to the underlying hardware implementation.
+
+Typical conventions for register notation include:
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item \textbf{Register names}: Registers are typically denoted by uppercase letters and indices.
+    \item[] Example: R1, R2, R3.
+    \item \textbf{Bit numbering}: In an n-bit register, bits are usually numbered from 0 to n-1 from right to left. Bit 0 represents the least significant bit (LSB), while bit n-1 represents the most significant bit (MSB).
+    \item[] Example: $R1 = b_7 b_6 b_5 b_4 b_3 b_2 b_1 b_0$, where $b_0$ is LSB and $b_7$ is MSB.
+    \item \textbf{Single bit access}: A specific bit of a register can be accessed using parentheses.
+    \item[] Example: $R1(4)$ - the bit at position 4.
+    \item \textbf{Bit range (slice)}: A group of bits can be accessed using a range notation.  
+    \item[] Example: $R1(5:0)$ - bits from position 5 down to 0.
+    \item \textbf{Data transfer}: The arrow symbol $\leftarrow$ denotes the transfer (assignment) of data between registers.  
+    \item[] Example: $R1 \leftarrow R2$.
+    \item \textbf{Simultaneous operations}: A comma is used to separate operations that occur at the same time (within one clock cycle).  
+    \item[] Example: $R1 \leftarrow R2,\; R3 \leftarrow R4$.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_sBC7kxPIFM.png}
+        \caption{Examples of Register Notations}
+        \label{fig:examples_of_register_notations}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Micro-Operations}
+
+Micro-operations are the basic operations that can be performed on the data stored in registers. They are typically executed in a single clock cycle and are controlled by the control unit.
+
+Types and Examples of Micro-Operations:
+
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item \textbf{Register Transfer Micro-Operations}:
+    \begin{itemize}[noitemsep, topsep=0pt]
+        \item \textbf{Load}: $R1 \leftarrow R2$ (load the contents of register R2 into register R1).
+        \item \textbf{Store}: $R1 \rightarrow R2$ (store the contents of register R1 into register R2).
+    \end{itemize}
+    \item \textbf{Arithmetic Micro-Operations}:
+    \begin{itemize}[noitemsep, topsep=0pt]
+        \item \textbf{Add}: $R1 \leftarrow R2 + R3$ (add the contents of registers R2 and R3 and store the result in register R1).
+        \item \textbf{Subtract}: $R1 \leftarrow R2 - R3$ (subtract the contents of register R3 from register R2 and store the result in register R1).
+    \end{itemize}
+    \item \textbf{Logic Micro-Operations}:
+    \begin{itemize}[noitemsep, topsep=0pt]
+        \item \textbf{AND}: $R1 \leftarrow R2 \cdot R3$ (perform a bitwise AND operation on the contents of registers R2 and R3 and store the result in register R1).
+        \item \textbf{OR}: $R1 \leftarrow R2 + R3$ (perform a bitwise OR operation on the contents of registers R2 and R3 and store the result in register R1).
+        \item \textbf{NOT}: $R1 \leftarrow \overline{R2}$ (perform a bitwise NOT operation on the contents of register R2 and store the result in register R1).
+        \item \textbf{XOR}: $R1 \leftarrow R2 \oplus R3$ (perform a bitwise XOR operation on the contents of registers R2 and R3 and store the result in register R1).
+    \end{itemize}
+    \item \textbf{Shift Micro-Operations}:
+    \begin{itemize}[noitemsep, topsep=0pt]
+        \item \textbf{Shift Left}: $R1 \leftarrow R2 << 1$ (shift the contents of register R2 to the left by one bit and store the result in register R1, discarding the leftmost bit and filling the rightmost position with a 0).
+        \item \textbf{Shift Right}: $R1 \leftarrow R2 >> 1$ (shift the contents of register R2 to the right by one bit and store the result in register R1, discarding the rightmost bit and filling the leftmost position with a 0).
+        \item \textbf{Rotate Left}: $R1 \leftarrow \text{ROL}(R2, 1)$ (rotate the contents of register R2 to the left by one bit and store the result in register R1, moving the leftmost bit to the rightmost position).
+        \item \textbf{Rotate Right}: $R1 \leftarrow \text{ROR}(R2, 1)$ (rotate the contents of register R2 to the right by one bit and store the result in register R1, moving the rightmost bit to the leftmost position).
+    \end{itemize}
+\end{itemize}
+
+\subsection{Register Transfer Examples}
+
+\subsubsection{Multiplexer-Based Transfer}
+
+Multiplexer-based transfer is a method of transferring data between registers using multiplexers to select the source of the data.
+
+As it can be seen from the example diagram below, we have three 4-bit registers (R0, R1 and R2), and we use a multiplexer to transfer the contents of either R1 or R2 into R0 based on a control signal S.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.65\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_a3KUjdzssr.png}
+        \caption{Logic Circuit for Multiplexer-Based Transfer}
+        \label{fig:multiplexer_based_transfer_logic_circuit}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_hZne3cCsH9.png}
+        \caption{Block Diagram of Multiplexer-Based Transfer}
+        \label{fig:multiplexer_based_transfer_of_data_between_registers}
+    \end{minipage}
+\end{figure}
+
+We can define the control signals for the multiplexer as follows:
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ccc}
+        \hline
+        K1 & K2 & Description \\
+        \hline
+        1 & X & $R0 \leftarrow R1$ \\
+        0 & 1 & $R0 \leftarrow R2$ \\
+        0 & 0 & Hold (No change) \\
+        \hline
+    \end{tabular}
+    \caption{Control Signals for Multiplexer-Based Transfer}
+    \label{tab:control_signals_for_multiplexer_based_transfer}
+\end{table}
+
+Shift transfer is a method of transferring data between registers by shifting the bits of the register contents. For example, if we want to transfer the contents of register R1 to register R0 using a shift left operation, we can design a circuit that shifts the bits of R1 to the left and loads the result into R0 on the next clock edge.
+
+\subsubsection{Shift Transfer}
+
+Shift transfer is a method of moving data within a register by shifting all bits in a specific direction (left or right) on each clock pulse. This is commonly implemented using shift registers, which are constructed using a series of D-type flip-flops, where the output of one flip-flop is connected to the input of the next.
+
+In the case of a 4-bit shift register, we have four flip-flops connected in series. The serial input (SI) is fed into the first flip-flop, and the serial output (SO) is taken from the last flip-flop. On each clock pulse, the bits in the register shift to the right, with the new bit entering at one end and the old bit exiting at the other end.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.65\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_BvlkGzYjeh.png}
+        \caption{Logic Diagram of a 4-bit Shift Register}
+        \label{fig:shift_register_logic_diagram}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_JYF7DTA0Sm.png}
+        \caption{Symbol of a 4-bit Shift Register}
+        \label{fig:shift_register_symbol}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Shift Transfer with Parallel Load}
+
+This circuit extends the basic shift register by allowing parallel data loading in addition to shifting. Each flip-flop in the register can be loaded with a specific bit of data from the parallel input when the load control signal is active. When the load control signal is inactive, the register operates as a normal shift register.
+
+The register supports three modes of operation:
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ccc}
+        \hline
+        Shift & Load & Operation \\
+        \hline
+        0 & 0 & Hold (No change) \\
+        0 & 1 & Parallel load ($Q \leftarrow D$) \\
+        1 & X & Shift \\
+        \hline
+    \end{tabular}
+    \caption{Control Signals for Shift Register with Parallel Load}
+    \label{tab:shift_register_control}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.75\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_PLQhTQRJbw.png}
+        \caption{Logic Diagram of 4-bit Shift Register with Parallel Load}
+        \label{fig:shift_register_parallel_load}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.15\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_4H9foPeS3a.png}
+        \caption{Symbol of 4-bit Shift Register with Parallel Load}
+        \label{fig:shift_register_parallel_load_symbol}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Synchronous Binary Counter}
+
+A synchronous binary counter is a sequential circuit that counts in binary and is synchronized with a clock signal. It consists of a series of flip-flops connected in such a way that they toggle their state based on the current state of the counter. The counter increments its binary value by one on each clock cycle when the enable signal is active. Each flip-flop represents one bit of the counter. The least significant bit toggles every clock cycle, while higher-order bits toggle only when all lower bits are equal to 1.
+
+The next-state equations are:
+\begin{align*}
+    Q_0^{next} &= Q_0 \oplus EN \\
+    Q_1^{next} &= Q_1 \oplus (EN \cdot Q_0) \\
+    Q_2^{next} &= Q_2 \oplus (EN \cdot Q_0 \cdot Q_1) \\
+    Q_3^{next} &= Q_3 \oplus (EN \cdot Q_0 \cdot Q_1 \cdot Q_2)
+\end{align*}
+
+The carry output is given by:
+\[CO = EN \cdot Q_0 \cdot Q_1 \cdot Q_2 \cdot Q_3\]
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_iz9WESMhvU.png}
+        \caption{Logic Diagram of 4-bit Synchronous Binary Counter}
+        \label{fig:synchronous_binary_counter}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.15\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_m8JkljamHQ.png}
+        \caption{Symbol of 4-bit Synchronous Binary Counter}
+        \label{fig:synchronous_binary_counter_symbol}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Binary Counter with Parallel Load}
+
+This circuit extends the synchronous counter by allowing direct loading of a binary value into the register. When the load control signal is active, the counter loads the value present at the parallel inputs instead of counting. When the load control signal is inactive, the counter operates as a normal binary counter.
+
+The circuit supports the following modes of operation:
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ccc}
+        \hline
+        Load & Count & Operation \\
+        \hline
+        0 & 0 & Hold (No change) \\
+        0 & 1 & Count (Increment) \\
+        1 & X & Parallel load ($Q \leftarrow D$) \\
+        \hline
+    \end{tabular}
+    \caption{Control Signals for Counter with Parallel Load}
+    \label{tab:counter_control}
+\end{table}
+
+The next state of each flip-flop is:
+\[
+    Q_i^{next} =
+    \begin{cases}
+    D_i, & \text{if Load = 1} \\
+    \text{count logic}, & \text{if Count = 1 and Load = 0} \\
+    Q_i, & \text{otherwise}
+    \end{cases}
+\]
+
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.75\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_jbGVcHpSN6.png}
+        \caption{Logic Diagram of 4-bit Counter with Parallel Load}
+        \label{fig:counter_parallel_load}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{BCD Counter}
+
+A BCD (Binary-Coded Decimal) counter is a sequential circuit that counts in decimal digits, where each digit is represented by its 4-bit binary equivalent. A BCD counter typically consists of four flip-flops to represent the four bits of a decimal digit (0-9). The counter increments its value on each clock cycle and resets to 0 after reaching 9. The next-state logic for a BCD counter is designed to ensure that the count wraps around from 9 (1001 in binary) back to 0 (0000 in binary) instead of counting up to 15 (1111 in binary) like a regular binary counter.
+
+The next-state logic for the flip-flops is given by:
+\begin{align*}
+    D_1 &= \overline{Q_1} \\
+    D_2 &= Q_2 \oplus (Q_1 \overline{Q_8}) \\
+    D_4 &= Q_4 \oplus (Q_1 Q_2) \\
+    D_8 &= Q_8 \oplus (Q_1 Q_8 + Q_1 Q_2 Q_4)
+\end{align*}
+
+The carry output is:
+\[
+    CO = Q_1 Q_8
+\]
+
+The state transition sequence is:
+\[
+    0000 \rightarrow 0001 \rightarrow 0010 \rightarrow 0011 \rightarrow 0100 \rightarrow 0101 \rightarrow 0110 \rightarrow 0111 \rightarrow 1000 \rightarrow 1001 \rightarrow 0000
+\]
+
+We can summarize the state transitions in a state transition table:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccc|cccc|c}
+        \hline
+        \multicolumn{4}{c|}{Present State} & \multicolumn{4}{c|}{Next State} & Output \\
+        \hline
+        $Q_8$ & $Q_4$ & $Q_2$ & $Q_1$ & $D_8$ & $D_4$ & $D_2$ & $D_1$ & $Y$ \\
+        \hline
+        0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+        0 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & 0 \\
+        0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 0 \\
+        0 & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 & 0 & 1 & 0 & 1 & 0 \\
+        0 & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 \\
+        0 & 1 & 1 & 0 & 0 & 1 & 1 & 1 & 0 \\
+        0 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+        1 & 0 & 0 & 0 & 1 & 0 & 0 & 1 & 0 \\
+        1 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 1 \\
+        \hline
+    \end{tabular}
+    \caption{State Transition Table for BCD Counter}
+    \label{tab:bcd_counter_state_transition_table}
+\end{table}
+
+\subsubsection{BCD Counter with Parallel Load}
+
+A BCD counter can also be implemented using a standard 4-bit binary counter with parallel load capability.
+
+The counter operates normally until it reaches the state 1001 (decimal 9). A detection circuit identifies this condition and activates the load signal. When the load signal is activated, the counter loads the value 0000 (decimal 0) on the next clock edge, effectively resetting back to 0.
+
+The detection condition is:
+\[
+    Load = Q_3 \cdot Q_1
+\]
+
+The state transition sequence is:
+\[
+    0000 \rightarrow 0001 \rightarrow \dots \rightarrow 1000 \rightarrow 1001 \xrightarrow{Load} 0000
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/pdfeditor_YIIpz9tbY0.png}
+    \caption{Logic Diagram of BCD Counter with Parallel Load}
+    \label{fig:bcd_counter_parallel_load}
+\end{figure}
+
+\section{Lecture A.11 Sequential Circuits}
+
+\subsection{Twisted Ring Counter}
+
+A twisted ring counter, also known as a Johnson counter, is a type of shift register where the output of the last flip-flop is inverted and fed back to the input of the first flip-flop. This creates a counting sequence that goes through 2n states for an n-bit counter, which is twice the number of states in a regular ring counter.
+
+The state transition sequence is:
+\[
+    0000 \rightarrow 1000 \rightarrow 1100 \rightarrow 1110 \rightarrow 1111 \rightarrow 0111 \rightarrow 0011 \rightarrow 0001 \rightarrow 0000
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/pdfeditor_vLKgjbuL9d.png}
+    \caption{Logic Diagram of a 4-bit Twisted Ring Counter}
+    \label{fig:twisted_ring_counter}
+\end{figure}
+
+\subsection{Linear Feedback Shift Register (LFSR)}
+
+A Linear Feedback Shift Register or LFSR is a shift register that generates a sequence of bits based on a linear function of its previous state. The feedback is typically implemented using XOR gates, and the specific taps (which bits are used for feedback) determine the length of the sequence before it repeats. This makes LFSRs useful for applications such as pseudo-random number generation. By changing the initial state (seed) and the taps, we can generate different pseudo-random sequences of bits.
+
+Example of a 5-bit LFSR with taps at outputs ($Q_1$) and ($\overline{Q_2}$):
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/pdfeditor_mGqpNe1Bzw.png}
+    \caption{Logic Diagram of a 5-bit LFSR}
+    \label{fig:lfsr}
+\end{figure}
+
+The state transition sequence is:
+\[
+    00000 \rightarrow 10000 \rightarrow 11000 \rightarrow 01100 \rightarrow 10110 \rightarrow 01011 \rightarrow 00101 \rightarrow 00010 \rightarrow 10001 \rightarrow 11000 \rightarrow 01100 \rightarrow \dots
+\]
+
+As it can be seen, the sequence repeats after the state 11000.
+
+From the state transition sequence, we can derive the state transition table:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ccccc|cc|c}
+        \hline
+        $Q_0$ & $Q_1$ & $Q_2$ & $Q_3$ & $Q_4$ & $\overline{Q_2}$ & $Q_1$ & $\overline{Q_2} \oplus Q_1$ \\
+        \hline
+        0 & 0 & 0 & 0 & 0 & 1 & 0 & 1 \\
+        \hline
+    \end{tabular}
+    \caption{State Transition Table for 5-bit LFSR}
+    \label{tab:lfsr_state_transition_table}
+\end{table}
+
+\subsection{Design of Binary Counter}
+
+\subsubsection{Up/Forward Binary Counter}
+
+An up/forward binary counter is pretty similar to a synchronous binary counter except that it does not have an enable signal.
+
+The state transition sequence is:
+\[
+    000 \rightarrow 001 \rightarrow 010 \rightarrow 011 \rightarrow 100 \rightarrow 101 \rightarrow 110 \rightarrow 111 \rightarrow 000
+\]
+
+Based on the state transition sequence, we can derive the state transition table:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ccc|ccc}
+        \hline
+        \multicolumn{3}{c|}{Present State} & \multicolumn{3}{c}{Next State} \\
+        \hline
+        $Q_2$ & $Q_1$ & $Q_0$ & $D_2$ & $D_1$ & $D_0$ \\
+        \hline
+        0 & 0 & 0 & 0 & 0 & 1 \\
+        0 & 0 & 1 & 0 & 1 & 0 \\
+        0 & 1 & 0 & 0 & 1 & 1 \\
+        0 & 1 & 1 & 1 & 0 & 0 \\
+        1 & 0 & 0 & 1 & 0 & 1 \\
+        1 & 0 & 1 & 1 & 1 & 0 \\
+        1 & 1 & 0 & 1 & 1 & 1 \\
+        1 & 1 & 1 & 0 & 0 & 0 \\
+        \hline
+    \end{tabular}
+    \caption{State Transition Table for Up/Forward Binary Counter}
+    \label{tab:up_forward_binary_counter_state_transition_table}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \begin{karnaugh-map}[4][2][1][$Q_0$][$Q_1$][$Q_2$]
+            \minterms{0,2,4,6}
+            \maxterms{1,3,5,7}
+            \implicantedge{0}{4}{2}{6}
+        \end{karnaugh-map}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \[\boxed{D_0 = \overline{Q_0}}\]
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \begin{karnaugh-map}[4][2][1][$Q_0$][$Q_1$][$Q_2$]
+            \minterms{1,2,5,6}
+            \maxterms{0,3,4,7}
+            \implicant{1}{5}
+            \implicant{2}{6}
+        \end{karnaugh-map}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \[\boxed{D_1 = Q_1 \cdot \overline{Q_0} + \overline{Q_1} \cdot Q_0 = Q_1 \oplus Q_0}\]
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \begin{karnaugh-map}[4][2][1][$Q_0$][$Q_1$][$Q_2$]
+            \minterms{3,4,5,6}
+            \maxterms{0,1,2,7}
+            \implicant{4}{5}
+            \implicantedge{4}{4}{6}{6}
+            \implicant{3}{3}
+        \end{karnaugh-map}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \[
+        \boxed{
+        \begin{aligned}
+        D_2 &= (Q_2 \cdot \overline{Q_1}) + (Q_2 \cdot \overline{Q_0}) + (\overline{Q_2} \cdot Q_1 \cdot Q_0) \\
+            &= (Q_1 \cdot Q_0) \oplus Q_2
+        \end{aligned}
+        }
+        \]
+    \end{minipage}
+\end{figure}
+
+Based on the derived equations, we can design the logic circuit:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/pdfeditor_8hj6oIxEHt.png}
+    \caption{Logic Diagram of 3-bit Up/Forward Binary Counter}
+    \label{fig:up_forward_binary_counter_logic_diagram}
+\end{figure}
+
+\subsubsection{Down/Reverse Binary Counter}
+
+A down/reverse binary counter is similar to an up/forward binary counter, but it counts in reverse order. 
+
+The state transition sequence is:
+\[
+    000 \rightarrow 111 \rightarrow 110 \rightarrow 101 \rightarrow 100 \rightarrow 011 \rightarrow 010 \rightarrow 001 \rightarrow 000
+\]
+
+Based on the state transition sequence, we can derive the state transition table:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ccc|ccc}
+        \hline
+        \multicolumn{3}{c|}{Present State} & \multicolumn{3}{c}{Next State} \\
+        \hline
+        $Q_2$ & $Q_1$ & $Q_0$ & $D_2$ & $D_1$ & $D_0$ \\
+        \hline
+        0 & 0 & 0 & 1 & 1 & 1 \\
+        0 & 0 & 1 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 & 0 & 1 \\
+        0 & 1 & 1 & 0 & 1 & 0 \\
+        1 & 0 & 0 & 0 & 1 & 1 \\
+        1 & 0 & 1 & 1 & 0 & 0 \\
+        1 & 1 & 0 & 1 & 0 & 1 \\
+        1 & 1 & 1 & 1 & 1 & 0 \\
+        \hline
+    \end{tabular}
+    \caption{State Transition Table for Down/Reverse Binary Counter}
+    \label{tab:down_reverse_binary_counter_state_transition_table}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \begin{karnaugh-map}[4][2][1][$Q_0$][$Q_1$][$Q_2$]
+            \minterms{0,2,4,6}
+            \maxterms{1,3,5,7}
+            \implicantedge{0}{4}{2}{6}
+        \end{karnaugh-map}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \[\boxed{D_0 = \overline{Q_0}}\]
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \begin{karnaugh-map}[4][2][1][$Q_0$][$Q_1$][$Q_2$]
+            \minterms{0,3,4,7}
+            \maxterms{1,2,5,6}
+            \implicant{0}{4}
+            \implicant{3}{7}
+        \end{karnaugh-map}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \[\boxed{D_1 = \overline{Q_1} \overline{Q_0} + Q_1 Q_0 = Q_1 \oplus \overline{Q_0}}\]
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \begin{karnaugh-map}[4][2][1][$Q_0$][$Q_1$][$Q_2$]
+            \minterms{0,5,6,7}
+            \maxterms{1,2,3,4}
+            \implicant{0}{0}
+            \implicant{5}{7}
+            \implicant{7}{6}
+        \end{karnaugh-map}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \[
+        \boxed{
+        \begin{aligned}
+        D_2 &= Q_2 Q_0 + Q_2 Q_1 + \overline{Q_2} \overline{Q_1} \overline{Q_0} \\
+            &= (\overline{Q_1} \cdot \overline{Q_0}) \oplus Q_2
+        \end{aligned}
+        }
+        \]
+    \end{minipage}
+\end{figure}
+
+Based on the derived equations, we can design the logic circuit:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/pdfeditor_aF1c7qDE78.png}
+    \caption{Logic Diagram of 3-bit Down/Reverse Binary Counter}
+    \label{fig:down_reverse_binary_counter_logic_diagram}
+\end{figure}
+
+\section{Lecture A.12 Sequential Circuits}
+
+\subsection{Advanced Register Transfers and Operations}
+
+\subsubsection{Example Register Cell Design}
+
+The task is to design a register cell that will perform the following operations based on the control signals:
+
+\begin{align*}
+    \text{AND}  &:\quad A \leftarrow A \land B \\
+    \text{EXOR} &:\quad A \leftarrow A \oplus B \\
+    \text{OR}   &:\quad A \leftarrow A \lor B
+\end{align*}
+
+\paragraph{Assumptions}
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item Only one control signal (AND, EXOR, OR) is active at a time.
+    \item If none are active, the register holds its value.
+\end{itemize}
+
+\paragraph{Load Signal}
+\[
+    Load = AND + EXOR + OR
+\]
+
+\paragraph{Next State Definition}
+\[
+    D_i = A(t+1)_i =
+    \begin{cases}
+        A_i B_i, & AND = 1 \\
+        A_i \oplus B_i, & EXOR = 1 \\
+        A_i + B_i, & OR = 1 \\
+        A_i, & \text{otherwise}
+    \end{cases}
+\]
+
+\paragraph{Step 1: Convert to Boolean Expression}
+
+\begin{align*}
+    D_i &= AND \cdot (A_i B_i) \\
+        &\quad + EXOR \cdot (A_i \oplus B_i) \\
+        &\quad + OR \cdot (A_i + B_i) \\
+        &\quad + \overline{Load} \cdot A_i
+\end{align*}
+
+\paragraph{Step 2: Expand XOR and Load}
+
+\begin{align*}
+    D_i &= AND \cdot A_i B_i \\
+        &\quad + EXOR \cdot (A_i \overline{B_i} + \overline{A_i} B_i) \\
+        &\quad + OR \cdot (A_i B_i + A_i \overline{B_i} + \overline{A_i} B_i) \\
+        &\quad + A_i \cdot \overline{AND}\,\overline{EXOR}\,\overline{OR}
+\end{align*}
+
+\paragraph{Step 3: Group by Common Terms}
+
+\[
+    A_i B_i, \quad A_i \overline{B_i}, \quad \overline{A_i} B_i
+\]
+
+\begin{align*}
+    D_i &= (A_i B_i)\,(AND + OR + \overline{AND}\,\overline{EXOR}\,\overline{OR}) \\
+        &\quad + (A_i \overline{B_i})\,(EXOR + OR + \overline{AND}\,\overline{EXOR}\,\overline{OR}) \\
+        &\quad + (\overline{A_i} B_i)\,(EXOR + OR)
+\end{align*}
+
+\paragraph{Step 4: Simplify Using Boolean Identity}
+
+\[
+    X + \overline{X}Y = X + Y
+\]
+
+\begin{align*}
+    D_i &= (A_i B_i)\,(AND + OR + \overline{EXOR}) \\
+        &\quad + (A_i \overline{B_i})\,(EXOR + OR + \overline{AND}) \\
+        &\quad + (\overline{A_i} B_i)\,(EXOR + OR)
+\end{align*}
+
+\paragraph{Step 5: Define Intermediate Control Signals}
+
+\begin{align*}
+    C_1 &= AND + OR + \overline{EXOR} \\
+    C_2 &= EXOR + OR \\
+    C_3 &= C_2 + \overline{AND}
+\end{align*}
+
+\paragraph{Final Expression}
+
+\[
+    D_i = C_1 A_i B_i + C_3 A_i \overline{B_i} + C_2 \overline{A_i} B_i
+\]
+
+\paragraph{Logic Circuit Design}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.40\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_Dq6RkoZk98.png}
+        \caption{Shared Control Signals Logic Circuit}
+        \label{fig:register_cell_design_shared_control_signals_logic_circuit}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.55\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_nW1ZGj95QS.png}
+        \caption{Logic Circuit for 1 Cell of the Register Design}
+        \label{fig:register_cell_design_logic_circuit}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{Multiplexer-based Transfer and Bus-based Transfer}
+
+There are two common methods for transferring data between registers: multiplexer-based transfer and bus-based transfer. In both methods we have a set of Load and Select control signals that determine which register's data is transferred to the destination register.
+
+\paragraph{Logic Circuits for Both Methods}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_Hx308r3LDk.png}
+        \caption{Multiplexer-based Transfer}
+        \label{fig:mux_transfer}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_pOoBv8W6er.png}
+        \caption{Bus-based Transfer}
+        \label{fig:bus_transfer}
+    \end{minipage}
+\end{figure}
+
+\paragraph{Multiplexer-based Transfer}
+Each register has its own multiplexer that can select independently which value will be loaded into the register on the next clock edge. This method allows for parallel transfers between registers. The control signals are defined as follows:
+
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item \textbf{Select signals ($S_0, S_1, S_2$):} Each signal controls the multiplexer of one register and determines which input is selected. 
+    \item[] \textbf{Example:} If $S_0 = 1$, then $R0$ selects its input from $R1$; if $S_0 = 0$, then $R0$ selects its input from $R2$; if $S_1 = 1$, then $R1$ selects its input from $R0$; if $S_1 = 0$, then $R1$ selects its input from $R2$; and so on.
+    \item \textbf{Load signals ($L_0, L_1, L_2$):} Control whether the register updates its value:
+    \[
+    L_i =
+    \begin{cases}
+        1 & \text{load new value} \\
+        0 & \text{hold current value}
+    \end{cases}
+    \]
+    \item[] \textbf{Example:} To transfer $R1 \rightarrow R0$, we set $S_0 = 1$ (select $R1$ for $R0$) and $L_0 = 1$ (enable loading into $R0$), while keeping $L_1 = 0$ and $L_2 = 0$ to hold the values of $R1$ and $R2$.
+\end{itemize}
+
+\paragraph{Bus-based Transfer}
+All registers are connected to a common data bus. Only one register can place its value on the bus at a time, while the others can read from it. The control signals are defined as follows:
+
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item \textbf{Select signals ($S_1, S_0$ / binary):} Control the central multiplexer and determine which register places its value onto the bus.
+    \item[] \textbf{Example:} If $S_1 S_0 = 00$, then $R0$ places its value on the bus; if $S_1 S_0 = 01$, then $R1$ places its value on the bus; if $S_1 S_0 = 10$, then $R2$ places its value on the bus; and if $S_1 S_0 = 11$, then no register places its value on the bus (idle state).
+    \item \textbf{Load signals ($L_0, L_1, L_2$):} Determine which register loads data from the bus.
+    \item[] \textbf{Example:} To transfer $R1 \rightarrow R0$, we set $S_1 S_0 = 01$ (select $R1$ to place its value on the bus) and $L_0 = 1$ (enable loading into $R0$), while keeping $L_1 = 0$ and $L_2 = 0$ to hold the values of $R1$ and $R2$.
+\end{itemize}
+
+\subsubsection{Serial Transfer}
+
+There is an another method of transferring data between registers called serial transfer. In this method, data is transferred bit by bit in a sequential manner. Each register has a serial input ($SI$) and a serial output ($SO$). On each clock pulse, the bits in the register shift to the right, with the new bit entering at the $SI$ and the old bit exiting at the $SO$. We also have a control signal ($Shift$) that determines whether the register performs a shift operation or holds its value.
+
+\paragraph{Logic Circuit and Timing Diagram}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_PT8opgk1zB.png}
+        \caption{Logic Diagram of Serial Transfer between Two Registers}
+        \label{fig:serial_transfer_logic_diagram}
+    \end{minipage}
+    \vspace{0.05\textwidth}\\
+    \begin{minipage}{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_ruIFfB62GL.png}
+        \caption{Timing Diagram of Serial Transfer}
+        \label{fig:serial_transfer_timing_diagram}
+    \end{minipage}
+\end{figure}
+
+\subsection{Microprogrammed Control}
+
+Microprogrammed control is a technique in which control signals are generated using a sequence of stored instructions called \textbf{microinstructions}.
+
+A sequence of microinstructions forms a \textbf{microprogram}. These microprograms are usually fixed at design time and stored in \textbf{Read-Only Memory (ROM)}.
+
+Microprogrammed control design approach helps to replace complex hardware logic with a sequence of stored microinstructions, making the control unit more flexible and easier to design, at the cost of slower execution compared to hardwired control.
+
+\paragraph{Microprogrammed Control Unit Components:}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_tbn1Lapm7V.png}
+        \caption{Block Diagram of a Microprogrammed Control Unit}
+        \label{fig:microprogrammed_control_unit}
+    \end{minipage}
+\end{figure}
+
+\paragraph{Components Description:}
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item \textbf{Next-Address Generator (Sequencer):} Determines the address of the next microinstruction based on:
+    \begin{itemize}[noitemsep, topsep=0pt]
+        \item Control inputs
+        \item Status signals from the datapath
+    \end{itemize}
+    \item \textbf{Control Address Register (CAR):} Holds the address of the current microinstruction.
+    \item \textbf{Control Memory (ROM):} Stores microinstructions.
+    \item \textbf{Control Data Register:} Temporarily holds the fetched microinstruction.
+\end{itemize}
+
+\paragraph{Working Principle:}
+\begin{enumerate}[noitemsep, topsep=0pt]
+    \item The Control Address Register (CAR) sends an address to the control memory.
+    \item The corresponding microinstruction is fetched from ROM.
+    \item The microinstruction generates control signals for the datapath.
+    \item It also provides information for generating the next address.
+    \item The Next-Address Generator computes the next address.
+    \item The CAR is updated with this new address.
+    \item The process repeats for the next microinstruction.
+\end{enumerate}
+
+\subsection{Basic Concepts of Memory}
+
+Memory is a fundamental component of digital systems that stores data and instructions. It can be classified into two main types: \textbf{volatile} and \textbf{non-volatile} memory.
+
+\paragraph{Memory Cell Design:}
+Memory is organized into cells, each capable of storing a bit of information. These cells are grouped into words, which are the basic units of data that can be accessed and manipulated by the processor. The size of a word can vary (e.g., 8 bits, 16 bits, 32 bits) depending on the architecture of the system. These memory cell can be organized into a memory block, which is a collection of memory cells that can be accessed together. Each memory block has a discrete number of address lines and data lines.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_8F5eZ0qfl8.png}
+        \caption{Block Diagram of a Memory Block}
+        \label{fig:memory_block}
+    \end{minipage}
+\end{figure}
+
+\paragraph{Memory Operations:}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lll}
+        \hline
+        \shortstack[l]{Chip Select \\ $CS$} & \shortstack[l]{$\text{Read}/\overline{\text{Write}}$ \\ $R/\overline{W}$} & Memory Operation\\
+        \hline
+        0 & X & None \\
+        1 & 0 & Write to selected word \\
+        1 & 1 & Read from selected word \\
+        \hline
+    \end{tabular}
+    \caption{Basic Memory Operations}
+    \label{tab:memory_operations}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_9bKcyBsDwu.png}
+        \caption{Write Operation Timing Diagram}
+        \label{fig:memory_write_timing_diagram}
+    \end{minipage}
+    \vspace{0.05\textwidth}\\
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_nTCltCX1GH.png}
+        \caption{Read Operation Timing Diagram}
+        \label{fig:memory_read_timing_diagram}
+    \end{minipage}
+\end{figure}
+
+\paragraph{Operation Details:}
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item \textbf{Write Operation:} The data is placed on the data lines, the address of the target word is placed on the address lines, and the $CS$ and $\overline{Write}$ signals are activated. The data input must be valid and stable for a certain period of time (75 ns in this case) to ensure that it is correctly written into the memory cell.
+    \item \textbf{Read Operation:} The address of the target word is placed on the address lines, and the $CS$ and $Read$ signals are activated. The memory then outputs the data from the selected word onto the data lines. After a certain delay (65 ns in this case) the data becomes valid and can be read by the processor or other components.
+\end{itemize}
+
+\subsection{Static RAM (SRAM)}
+
+Static RAM (SRAM) is a type of volatile memory that uses SR flip-flops to store each bit of data. It retains its contents as long as power is supplied. SRAM is faster than DRAM and is commonly used for cache memory in processors.
+
+\paragraph{SRAM Cell Design:}
+A typical SRAM cell consists of six transistors arranged in a cross-coupled configuration. The cell has two stable states, representing the binary values 0 and 1. The cell has 5 inputs and outputs: $B$ and $\overline{B}$ (data inputs), $Select$ (control input) and $C$ and $\overline{C}$ (outputs).
+
+\paragraph{Cell Operation Details:}
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item \textbf{Write Operation:} When $Select$ is active and the value is on $B$, the cell stores that value. When $Select$ is active and the value is on $\overline{B}$, the cell resets its state to 0. When $Select$ is inactive, the cell holds its current value.
+    \item \textbf{Read Operation:} When $Select$ is active, the value stored in the cell is output on $C$ and $\overline{C}$. When $Select$ is inactive, the outputs are in a high-impedance state (Z).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/pdfeditor_E6X0EAYGej.png}
+    \caption{Circuit Diagram of a 6-Transistor SRAM Cell}
+    \label{fig:sram_cell}
+\end{figure}
+
+\subsection{Dynamic RAM (DRAM)}
+
+Dynamic RAM (DRAM) is a type of volatile memory that uses capacitors to store each bit of data. It requires periodic refreshing to maintain the stored data, as the charge in the capacitors can leak over time. DRAM is slower than SRAM but is more cost-effective for larger memory capacities.
+
+\paragraph{DRAM Cell Design:}
+A DRAM cell consists of a single transistor and a capacitor. The transistor acts as a switch that controls access to the capacitor, which stores the charge representing the data bit. The cell has 2 inputs and 1 output: $B$ (data input), $Select$ (control input) and $C$ (output).
+
+\paragraph{Cell Operation Details:}
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item \textbf{Write Operation:} When $Select$ is active and the value is on $B$, the capacitor is charged to represent a 1 or discharged to represent a 0. When $Select$ is inactive, the cell holds its current value.
+    \item \textbf{Read Operation:} When $Select$ is active, the charge on the capacitor is sensed and output on $C$ through a tri-state buffer. The act of reading discharges the capacitor, so the data must be refreshed after being read.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/pdfeditor_KaDj7rV1qf.png}
+    \caption{Circuit Diagram of a DRAM Cell}
+    \label{fig:dram_cell}
+\end{figure}
+
+\paragraph{Types of DRAM:}
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item \textbf{Synchronous DRAM (SDRAM):} Operates in sync with the system clock, allowing for faster data access and improved performance.
+    \item \textbf{Double Data Rate SDRAM (DDR SDRAM):} Transfers data on both the rising and falling edges of the clock signal, effectively doubling the data transfer rate compared to SDRAM.
+    \item \textbf{Rambus DRAM (RDRAM):} Uses a high-speed bus architecture to achieve higher data transfer rates, but is more expensive and less common than SDRAM and DDR SDRAM.
+\end{itemize}
+
+\end{document}

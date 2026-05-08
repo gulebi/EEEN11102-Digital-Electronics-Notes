@@ -1,0 +1,103 @@
+\subsubsection{Dash Watch Design Example}
+
+The task is to design a digital watch that displays seconds in the format of four digits (SS.SS). The watch should count from 00.00 to 99.99. The watch should also have a stopwatch ability that allows the user to start, stop, and reset the count. It must store best performance (fastest time) in a register.
+
+\paragraph{Physical Inputs/Outputs}
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item \textbf{Start Button:} Causes the watch to reset to 00.00 and start counting.
+    \item \textbf{Stop Button:} Pauses the counting, allowing the user to see the current time.
+    \item \textbf{CSS Button:} When pressed, it compares the current time with the best performance stored in the register. If the current time is better (lower) than the best performance, it updates the register with the new best time and displays it.
+    \item \textbf{Reset Button:} Resets the best performance register to 99.99 (10011001.10011001).
+    \item \textbf{Display:} Shows the current time in the format SS.SS, where the four digits are $B_1$, $B_0$, $B_{-1}$ and $B_{-2}$ each of which is a BCD digit and has seven bits $a, b, c, d, e, f, g$ for displaying the segments.
+    \item \textbf{DP display:} The decimal point (DP) indicates the power supply status and serve as a decimal point between $B_0$ and $B_{-1}$.
+\end{itemize}
+
+\paragraph{Logical Inputs, Outputs and Registers}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|p{8cm}|l|}
+        \hline
+        \textbf{Symbol} & \textbf{Function} & \textbf{Type} \\
+        \hline
+        START  & Initialize timer to 0 and start timer & Control input \\
+        STOP   & Stop timer and display timer & Control input \\
+        CSS    & Compare, store, and display shortest time & Control input \\
+        RESET  & Set shortest value to 10011001 & Control input \\
+        \hline
+        $B_1$  & Digit 1 data vector a, b, c, d, e, f, g to display & Data output vector \\
+        $B_0$  & Digit 0 data vector a, b, c, d, e, f, g to display & Data output vector \\
+        DP     & Decimal point to display (= 1) & Data output \\
+        $B_{-1}$ & Digit $-1$ data vector a, b, c, d, e, f, g to display & Data output vector \\
+        $B_{-2}$ & Digit $-2$ data vector a, b, c, d, e, f, g to display & Data output vector \\
+        B & The 29-bit display input vector \newline ($B_1, B_0, DP, B_{-1}, B_{-2}$) & Data output vector \\
+        \hline
+        TM & 4-Digit BCD counter & 16-Bit register \\
+        SD & Parallel load register & 16-Bit register \\
+        \hline
+    \end{tabular}
+    \caption{Logical Inputs, Outputs and Registers for Dash Watch Design}
+    \label{tab:dash_watch_design_logical_inputs_outputs_registers}
+\end{table}
+
+\paragraph{State Machine Diagram}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.6\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/pdfeditor_mzLEKNYjgT.png}
+        \caption{State Machine Diagram for Dash Watch Design}
+        \label{fig:dash_watch_state_machine_diagram} 
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.35\textwidth}
+        \centering
+        \begin{align*}
+            TM &: \text{Timer} \\
+            SD &: \text{Shortest time} \\
+            DIS &: \text{Display output} \\
+            S_1-S_7 &: \text{States}
+        \end{align*}
+        \caption{State Descriptions for Dash Watch Design}
+        \label{fig:dash_watch_state_descriptions}
+    \end{minipage}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|L{3cm}|L{2.5cm}|L{6.5cm}|}
+        \hline
+        \textbf{Action or Status} & \textbf{Control or Status Signals} & \textbf{Meaning for Values 1 and 0} \\
+        \hline
+        $TM \leftarrow (0000)_{\text{BCD}}$ & RSTM &
+        1: Reset TM to 0 (synchronous reset) \newline
+        0: No reset of TM \\
+        \hline
+        $TM \leftarrow (TM + 1)_{\text{BCD}}$ & ENTM &
+        1: BCD count up TM by 1 \newline
+        0: Hold TM value \\
+        \hline
+        $SD \leftarrow (9999)_{\text{BCD}}$ & UPDATE, LSR &
+        UPDATE = 0: Select 1001100110011001 for loading SD \newline
+        LSR = 1: Enable load SD \newline
+        LSR = 0: Disable load SD \\
+        \hline
+        $SD \leftarrow TM$ & UPDATE, LSR &
+        UPDATE = 1: Select TM for loading SD \newline
+        LSR = 1: Enable load SD \newline
+        LSR = 0: Disable load SD \\
+        \hline
+        $DIS = TM$ \newline
+        $DIS = SD$ & DS &
+        0: Select TM for DIS \newline
+        1: Select SD for DIS \\
+        \hline
+        $TM < SD$ \newline
+        $TM \geq SD$ & ALTB &
+        1: TM less than SD \newline
+        0: TM greater than or equal to SD \\
+        \hline
+    \end{tabular}
+    \caption{Control and Status Signals for Dash Watch Design}
+    \label{tab:dash_watch_control_status_signals}
+\end{table}
