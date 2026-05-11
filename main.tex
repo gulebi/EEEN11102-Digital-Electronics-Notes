@@ -36,14 +36,15 @@
 
 \subsection{Decoder}
 
-Selects one out of $2^n$ outputs based on the combination on "n" inputs.
-Used for selecting memory addresses
+A decoder is a combinational circuit that takes $n$ input lines and produces $2^n$ output lines, where only one output line is active at a time based on the combination of the input lines. It is used for decoding binary information and is commonly used in applications such as memory address decoding.
 
 \begin{figure}[H]
     \centering
     \begin{minipage}{0.45\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_9mC0gGyzyw.png}
+        \caption{2-to-4 Line Decoder}
+        \label{fig:decoder}
     \end{minipage}
     \hfill
     \begin{minipage}{0.45\textwidth}
@@ -58,18 +59,22 @@ Used for selecting memory addresses
             1 & 1 & 0     & 0     & 0     & 1     \\
             \hline
         \end{tabular}
+        \caption{Truth Table for 2-to-4 Line Decoder}
+        \label{tab:decoder_truth_table}
     \end{minipage}
 \end{figure}
 
 \subsection{Decoder with Enable}
 
-Used for expanding decoder size and in demultiplexing applications where the enable pin acts as a data input.
+A decoder with an enable input is a modified version of a basic decoder that includes an additional input called the enable signal ($E$). The decoder will only produce an active output when the enable signal is active. If the enable signal is inactive, all outputs will be inactive regardless of the input combinations.
 
 \begin{figure}[H]
     \centering
     \begin{minipage}{0.45\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_rha6Li8zhX.png}
+        \caption{2-to-4 Line Decoder with Enable}
+        \label{fig:decoder_with_enable}
     \end{minipage}
     \hfill
     \begin{minipage}{0.45\textwidth}
@@ -85,150 +90,121 @@ Used for expanding decoder size and in demultiplexing applications where the ena
             1 & 1 & 1 & 0     & 0     & 0     & 1     \\
             \hline
         \end{tabular}
+        \caption{Truth Table for 2-to-4 Line Decoder with Enable}
+        \label{tab:decoder_with_enable_truth_table}
     \end{minipage}
 \end{figure}
 
 \subsection{Demultiplexer}
 
-Demultiplexer (DEMUX) connects single input to one out of "n" outputs.
+A demultiplexer (DEMUX) is a combinational circuit that takes a single input signal and routes it to one of $n$ output lines based on the values of select lines. It is essentially the inverse of a multiplexer that we will discuss later.
 
-A 2–to–4-line decoder with enable is an implementation of a 1–to–4-line DEMUX with the enable pin acting as the data input.
+In the example of a 1-to-4-line demultiplexer, the select lines $sel_1$ and $sel_0$ determine which of the four output lines ($f_0$, $f_1$, $f_2$, $f_3$) will carry the input signal ($d$). Only one output line will be active at a time, and the others will be inactive.
 
 \begin{figure}[H]
     \centering
-    \begin{minipage}{0.3\textwidth}
+    \begin{minipage}{0.25\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_e14D2clhUQ.png}
+        \caption{1-to-4 Line Demultiplexer}
+        \label{fig:demultiplexer}
     \end{minipage}
 \end{figure}
 
-$sel_1$ and $sel_0$ are the select lines that determine which output line ($f_0$, $f_1$, $f_2$, or $f_3$) will carry the input data ($data$).
+Note that a demultiplexer can also be implemented using a decoder with an enable input, where the input signal is basically an enable input of the decoder and the select lines of the decoder are used to determine which output line will be active to carry the data.
 
 \subsection{Encoder}
 
-Inverse of a decoder, it takes $2^n$ inputs and produces "n" outputs.
+An encoder is a combinational circuit that takes $2^n$ input lines and produces $n$ output lines, where only one input line is active at a time. The output lines represent the binary code corresponding to the active input line. It is used for encoding information and is commonly used in applications such as data compression.
 
-Encoder has the limitation that it only works correctly if only one input is active at a time.
+Encoder has two limitations, that it only works correctly if only one input is active at a time and if no inputs are active, the output will be 000, which is the same output as when the first input is active.
 
-Example: Octal to Binary Encoder
-\begin{itemize}
-    \setlength{\itemsep}{0em}
-    \item Eight inputs representing octal digits (0-7)
-    \item Three outputs that generate the corresponding 3-bit binary number
-\end{itemize}
+In this example, the inputs $D7$ to $D0$ represent the octal digits from 7 to 0, and the outputs $A2$, $A1$, and $A0$ represent the corresponding 3-bit binary code for the active input.
 
 \begin{figure}[H]
     \centering
-    \begin{minipage}{0.55\textwidth}
+    \begin{minipage}{0.9\textwidth}
         \centering
-        \begin{tabular}[t]{cccccccc}
-            \multicolumn{8}{c}{Inputs}            \\
+        \begin{tabular}[t]{cccccccc|ccc}
+            \multicolumn{8}{c}{Inputs} & \multicolumn{3}{c}{Outputs} \\
             \hline
-            D7 & D6 & D5 & D4 & D3 & D2 & D1 & D0 \\
+            D7 & D6 & D5 & D4 & D3 & D2 & D1 & D0 & A2 & A1 & A0 \\
             \hline
-            0  & 0  & 0  & 0  & 0  & 0  & 0  & 1  \\
-            0  & 0  & 0  & 0  & 0  & 0  & 1  & 0  \\
-            0  & 0  & 0  & 0  & 0  & 1  & 0  & 0  \\
-            0  & 0  & 0  & 0  & 1  & 0  & 0  & 0  \\
-            0  & 0  & 0  & 1  & 0  & 0  & 0  & 0  \\
-            0  & 0  & 1  & 0  & 0  & 0  & 0  & 0  \\
-            0  & 1  & 0  & 0  & 0  & 0  & 0  & 0  \\
-            1  & 0  & 0  & 0  & 0  & 0  & 0  & 0  \\
+            0  & 0  & 0  & 0  & 0  & 0  & 0  & 1  & 0  & 0  & 0 \\
+            0  & 0  & 0  & 0  & 0  & 0  & 1  & 0  & 0  & 0  & 1 \\
+            0  & 0  & 0  & 0  & 0  & 1  & 0  & 0  & 0  & 1  & 0 \\
+            0  & 0  & 0  & 0  & 1  & 0  & 0  & 0  & 0  & 1  & 1 \\
+            0  & 0  & 0  & 1  & 0  & 0  & 0  & 0  & 1  & 0  & 0 \\
+            0  & 0  & 1  & 0  & 0  & 0  & 0  & 0  & 1  & 0  & 1 \\
+            0  & 1  & 0  & 0  & 0  & 0  & 0  & 0  & 1  & 1  & 0 \\
+            1  & 0  & 0  & 0  & 0  & 0  & 0  & 0  & 1  & 1  & 1 \\
             \hline
         \end{tabular}
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.4\textwidth}
-        \centering
-        \begin{tabular}[t]{cccc}
-            \multicolumn{3}{c}{Outputs} \\
-            \hline
-            A2 & A1 & A0                \\
-            \hline
-            0  & 0  & 0                 \\
-            0  & 0  & 1                 \\
-            0  & 1  & 0                 \\
-            0  & 1  & 1                 \\
-            1  & 0  & 0                 \\
-            1  & 0  & 1                 \\
-            1  & 1  & 0                 \\
-            1  & 1  & 1                 \\
-            \hline
-        \end{tabular}
+        \caption{Truth Table for Octal to Binary Encoder}
+        \label{tab:octal_to_binary_encoder_truth_table}
     \end{minipage}
     \vspace{0.05\textwidth}\\
     \begin{minipage}{0.45\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_dLy7wfWd9o.png}
+        \caption{Octal to Binary Encoder}
+        \label{fig:octal_to_binary_encoder}
     \end{minipage}
 \end{figure}
+
+Note that the $D0$ input is not on the diagram, but it is implied that it exists and is connected to the encoder. It will produce an output of $000$ when it is both active and inactive, which is a limitation of the encoder.
 
 \subsection{Priority Encoder}
 
-A priority encoder is a type of encoder that assigns priority to its inputs. The input with the highest subscript has the highest priority. If multiple inputs are active simultaneously, the output corresponds to the highest-priority active input (D3 $>$ D2 $>$ D1 $>$ D0).
+A priority encoder is a type of encoder that assigns priority to its inputs. The input with the highest subscript has the highest priority. If multiple inputs are active simultaneously, the output corresponds to the highest-priority active input ($D3 > D2 > D1 > D0$).
 
 It is used in applications where multiple signals may be active at the same time, and it is necessary to determine which signal has the highest priority.
 
+In this example, the inputs $D3$ to $D0$ represent the binary digits from 3 to 0, and the outputs $A1$ and $A0$ represent the corresponding 2-bit binary code for the highest-priority active input. The output $V$ is a valid bit that indicates whether at least one input is active.
+
 \begin{figure}[H]
     \centering
-    \begin{minipage}{0.45\textwidth}
+    \begin{minipage}{0.6\textwidth}
         \centering
-        \begin{tabular}[t]{cccc}
-            \multicolumn{4}{c}{Inputs} \\
+        \begin{tabular}[t]{cccc|ccc}
+            \multicolumn{4}{c}{Inputs} & \multicolumn{3}{c}{Outputs} \\
             \hline
-            D3 & D2 & D1 & D0          \\
+            D3 & D2 & D1 & D0 & A1 & A0 & V \\
             \hline
-            0  & 0  & 0  & 0           \\
-            0  & 0  & 0  & 1           \\
-            0  & 0  & 1  & x           \\
-            0  & 1  & x  & x           \\
-            1  & x  & x  & x           \\
+            0  & 0  & 0  & 0  & x  & x  & 0 \\
+            0  & 0  & 0  & 1  & 0  & 0  & 1 \\
+            0  & 0  & 1  & x  & 0  & 1  & 1 \\
+            0  & 1  & x  & x  & 1  & 0  & 1 \\
+            1  & x  & x  & x  & 1  & 1  & 1 \\
             \hline
         \end{tabular}
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.45\textwidth}
-        \centering
-        \begin{tabular}[t]{cccc}
-            \multicolumn{3}{c}{Outputs} \\
-            \hline
-            A1 & A0 & V                 \\
-            \hline
-            x  & x  & 0                 \\
-            0  & 0  & 1                 \\
-            0  & 1  & 1                 \\
-            1  & 0  & 1                 \\
-            1  & 1  & 1                 \\
-            \hline
-        \end{tabular}
+        \caption{Truth Table for 4-to-2 Line Priority Encoder}
+        \label{tab:priority_encoder_truth_table}
     \end{minipage}
 \end{figure}
-
-V = "valid bit":
-\begin{itemize}
-    \setlength{\itemsep}{0em}
-    \item It is 1 when at least one input is 1
-    \item If no inputs are active (all 0), V = 0
-\end{itemize}
 
 \subsection{Multiplexer}
 
-A multiplexer (MUX) is a combinational circuit that selects one of "n" input signals and forwards the selected input to a single output line.
+A multiplexer (MUX) is a combinational circuit that takes multiple input signals and routes only one of them to a single output line based on the values of select lines. It is used for data selection and routing in digital circuits. 
+
+In the example of a 4-to-1-line multiplexer, the select lines $sel_1$ and $sel_0$ determine which of the four input lines ($d_0$, $d_1$, $d_2$, $d_3$) will be connected to the output ($f$). Only one input line will be connected to the output at a time, and the others will be disconnected.
 
 \begin{figure}[H]
     \centering
-    \begin{minipage}{0.45\textwidth}
+    \begin{minipage}{0.55\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_KEfvy5j9K5.png}
+        \caption{4-to-1 Line Multiplexer}
+        \label{fig:multiplexer}
     \end{minipage}
     \hfill
-    \begin{minipage}{0.3\textwidth}
+    \begin{minipage}{0.25\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_sd9ptoHjZV.png}
+        \caption{Symbol for 4-to-1 Line Multiplexer}
+        \label{fig:multiplexer_symbol}
     \end{minipage}
 \end{figure}
-
-$sel_1$ and $sel_0$ are the select lines that determine which input line ($d_0$, $d_1$, $d_2$, or $d_3$) will be connected to the output ($f$).
 
 \subsection{Adders}
 
@@ -251,6 +227,8 @@ A half adder is a combinational circuit that adds two single-bit binary numbers 
             1 & 1 & 0     & 1              \\
             \hline
         \end{tabular}
+        \caption{Truth Table for Half Adder}
+        \label{tab:half_adder_truth_table}
     \end{minipage}
     \hfill
     \begin{minipage}{0.45\textwidth}
@@ -261,6 +239,8 @@ A half adder is a combinational circuit that adds two single-bit binary numbers 
         \[
             Carry \ (AND) = A \cdot B
         \]
+        \caption{Boolean Expressions for Half Adder}
+        \label{eq:half_adder_expressions}
     \end{minipage}
 \end{figure}
 
@@ -287,6 +267,8 @@ A full adder is a combinational circuit that adds three single-bit binary number
             1 & 1 & 1        & 1     & 1         \\
             \hline
         \end{tabular}
+        \caption{Truth Table for Full Adder}
+        \label{tab:full_adder_truth_table}
     \end{minipage}
     \hfill
     \begin{minipage}{0.45\textwidth}
@@ -297,6 +279,8 @@ A full adder is a combinational circuit that adds three single-bit binary number
         \[
             C_{out} = A \cdot B + C_{in} \cdot B + C_{in} \cdot A
         \]
+        \caption{Boolean Expressions for Full Adder}
+        \label{eq:full_adder_expressions}
     \end{minipage}
 \end{figure}
 
@@ -305,6 +289,8 @@ A full adder is a combinational circuit that adds three single-bit binary number
     \begin{minipage}{0.35\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_NxW4yrI2y1.png}
+        \caption{Symbol for Full Adder}
+        \label{fig:full_adder_symbol}
     \end{minipage}
 \end{figure}
 
@@ -317,6 +303,8 @@ A ripple carry adder is a type of adder that consists of a series of full adders
     \begin{minipage}{0.8\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_8A4OrJnlIv.png}
+        \caption{Circuit Diagram of a Ripple Carry Adder}
+        \label{fig:ripple_carry_adder}
     \end{minipage}
 \end{figure}
 
@@ -329,15 +317,13 @@ A parallel adder is a type of adder that can add two multi-bit binary numbers si
 Two's complement is a method for representing signed integers in binary form. It allows for both positive and negative numbers to be represented in a binary system. By doing this we can perform subtraction by adding the two's complement of a number, which simplifies the design of arithmetic circuits.
 
 To find the two's complement of a binary number, you can follow these steps:
-\begin{enumerate}
-    \setlength{\itemsep}{0em}
+\begin{enumerate}[noitemsep, topsep=0pt]
     \item Invert all the bits of the binary number (change 0s to 1s and 1s to 0s).
     \item Add 1 to the inverted binary number.
 \end{enumerate}
 
 To subtract two binary numbers using two's complement ($M-N$), you can follow these steps:
-\begin{enumerate}
-    \setlength{\itemsep}{0em}
+\begin{enumerate}[noitemsep, topsep=0pt]
     \item Take $N$.
     \item Find the two's complement of $N$.
     \item Add the two's complement of $N$ to $M$.
@@ -350,8 +336,7 @@ To subtract two binary numbers using two's complement ($M-N$), you can follow th
 A binary adder-subtractor is a combinational circuit that can perform both addition and subtraction of binary numbers. It uses a control signal ($Sub$) to determine whether to add or subtract the two binary numbers.
 
 Each bit of the second number ($B$) is XORed with the $Sub$ signal:
-\begin{itemize}
-    \setlength{\itemsep}{0em}
+\begin{itemize}[noitemsep, topsep=0pt]
     \item If $Sub$ is 0, the circuit performs addition.
     \item If $Sub$ is 1, the circuit performs subtraction by adding the two's complement of $B$.
 \end{itemize}
@@ -361,6 +346,8 @@ Each bit of the second number ($B$) is XORed with the $Sub$ signal:
     \begin{minipage}{0.8\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_CGYcRgtRoG.png}
+        \caption{Circuit Diagram of a Binary Adder-Subtractor}
+        \label{fig:binary_adder_subtractor}
     \end{minipage}
 \end{figure}
 
@@ -375,7 +362,6 @@ Example: Incrementing a 3-bit binary number by 1 can be implemented using a full
 \section{Lecture A.6 Sequential Circuits}
 
 We can have feedback from outputs to inputs so that next output becomes function of inputs plus present output. Basic elements are bistable, latches and flip-flops.
-
 
 \begin{figure}[H]
     \centering
@@ -398,19 +384,23 @@ A Set-Reset (SR) latch is a basic memory element that consists of two cross-coup
     \begin{minipage}{0.3\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_JGUpgm8G1E.png}
+        \caption{SR Latch}
+        \label{fig:sr_latch_nand}
     \end{minipage}
     \hfill
     \begin{minipage}{0.55\textwidth}
         \centering
         \begin{tabular}[t]{rcccc}
-                                      & $\overline{S}$ & $\overline{R}$ & $Q$  & $\overline{Q}$ \\
+             & $\overline{S}$ & $\overline{R}$ & $Q$  & $\overline{Q}$ \\
             \hline
-                                      & 0              & 0              & 1    & 1              \\
+             & 0              & 0              & 1    & 1              \\
             $Set \rightarrow Q = 1$   & 0              & 1              & 1    & 0              \\
             $Reset \rightarrow Q = 0$ & 1              & 0              & 0    & 1              \\
             $Hold$                    & 1              & 1              & Hold & Hold           \\
             \hline
         \end{tabular}
+        \caption{Truth Table for SR Latch}
+        \label{tab:sr_latch_nand_truth_table}
     \end{minipage}
 \end{figure}
 
@@ -425,6 +415,8 @@ A SR latch with a control input (Enable or $C$) is a modified version of the bas
     \begin{minipage}{0.6\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_jdvZQqTLpC.png}
+        \caption{SR Latch with Control Input}
+        \label{fig:sr_latch_with_control}
     \end{minipage}
     \hfill
     \begin{minipage}{0.35\textwidth}
@@ -439,6 +431,8 @@ A SR latch with a control input (Enable or $C$) is a modified version of the bas
             1   & 1   & 1   & 1    \\
             \hline
         \end{tabular}
+        \caption{Truth Table for SR Latch with Control Input}
+        \label{tab:sr_latch_with_control_truth_table}
     \end{minipage}
 \end{figure}
 
@@ -453,6 +447,8 @@ A D-type latch, also known as a data latch, is a type of SR latch that has a sin
     \begin{minipage}{0.6\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_6MgnyOafdj.png}
+        \caption{D-type Latch}
+        \label{fig:d_latch}
     \end{minipage}
     \hfill
     \begin{minipage}{0.35\textwidth}
@@ -465,6 +461,8 @@ A D-type latch, also known as a data latch, is a type of SR latch that has a sin
             1     & 0   & 0    & 1              \\
             \hline
         \end{tabular}
+        \caption{Truth Table for D-type Latch}
+        \label{tab:d_latch_truth_table}
     \end{minipage}
 \end{figure}
 
@@ -490,6 +488,8 @@ A D-type latch can also be implemented using NOR gates instead of NAND gates. In
     \begin{minipage}{0.6\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_uWHlHFwbl4.png}
+        \caption{D-type Latch with NOR gates}
+        \label{fig:d_latch_nor}
     \end{minipage}
     \hfill
     \begin{minipage}{0.35\textwidth}
@@ -502,6 +502,8 @@ A D-type latch can also be implemented using NOR gates instead of NAND gates. In
             0     & 0   & 1    & 0              \\
             \hline
         \end{tabular}
+        \caption{Truth Table for D-type Latch with NOR gates}
+        \label{tab:d_latch_nor_truth_table}
     \end{minipage}
 \end{figure}
 
@@ -525,6 +527,8 @@ A D-type latch with asynchronous preset and clear inputs is a modified version o
     \begin{minipage}{0.45\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_qHAg5G245A.png}
+        \caption{D-type Latch with Asynchronous Preset/Clear}
+        \label{fig:d_latch_async}
     \end{minipage}
     \hfill
     \begin{minipage}{0.5\textwidth}
@@ -536,12 +540,13 @@ A D-type latch with asynchronous preset and clear inputs is a modified version o
             1                   & 0                  & x     & x   & 0   & 1              \\
             \hline
         \end{tabular}
+        \caption{Truth Table for D-type Latch with Asynchronous Preset/Clear}
+        \label{tab:d_latch_async_truth_table}
     \end{minipage}
 \end{figure}
 
 Two main rules for the asynchronous inputs:
-\begin{itemize}
-    \setlength{\itemsep}{0em}
+\begin{itemize}[noitemsep, topsep=0pt]
     \item Both $\overline{Preset}$ and $\overline{Clear}$ should not be active (low) at the same time, as this would create an invalid state where both $Q$ and $\overline{Q}$ are 1.
     \item Both $\overline{Preset}$ and $\overline{Clear}$ should be inactive (high) when the $Clk$ is active, allowing the latch to operate normally.
 \end{itemize}
@@ -661,8 +666,7 @@ In this diagram, the next state is on the side of $D$ inputs because, the next s
 \subsubsection{Synchronous and Asynchronous FSMs}
 
 There are two main types of FSMs based on how they handle state transitions:
-\begin{itemize}
-    \setlength{\itemsep}{0em}
+\begin{itemize}[noitemsep, topsep=0pt]
     \item Synchronous FSMs: All state transitions occur in sync with a clock signal. The next state is determined by the present state and inputs at the moment of the clock edge.
     \item Asynchronous FSMs: State transitions can occur at any time, without waiting for a clock signal. The next state is determined immediately after the change in the inputs or in the present state.
 \end{itemize}
@@ -670,8 +674,7 @@ There are two main types of FSMs based on how they handle state transitions:
 \subsection{Types of FSMs}
 
 FSMs can also be classified based on how the outputs are generated:
-\begin{itemize}
-    \setlength{\itemsep}{0em}
+\begin{itemize}[noitemsep, topsep=0pt]
     \item Mealy FSM: The outputs depend on both the present state and the inputs. The output can change immediately in response to changes in the inputs, even if the state does not change.
     \item Moore FSM: The outputs depend only on the present state. The output is constant for a given state, regardless of the inputs.
 \end{itemize}
@@ -743,6 +746,8 @@ Next we can derive the logic equations for the next state of each flip-flop usin
     \begin{minipage}{0.30\textwidth}
         \centering
         \[\boxed{D_2 = Q_0}\]
+        \caption{Logic Equation for $D_2$}
+        \label{eq:d2_logic_equation}
     \end{minipage}
 \end{figure}
 
@@ -763,6 +768,8 @@ Next we can derive the logic equations for the next state of each flip-flop usin
     \begin{minipage}{0.30\textwidth}
         \centering
         \[\boxed{D_1 = Q_2}\]
+        \caption{Logic Equation for $D_1$}
+        \label{eq:d1_logic_equation}
     \end{minipage}
 \end{figure}
 
@@ -784,6 +791,8 @@ Next we can derive the logic equations for the next state of each flip-flop usin
     \begin{minipage}{0.30\textwidth}
         \centering
         \[\boxed{D_0 = \overline{Q_2} + \overline{Q_1} = \overline{Q_2 \cdot Q_1}}\]
+        \caption{Logic Equation for $D_0$}
+        \label{eq:d0_logic_equation}
     \end{minipage}
 \end{figure}
 
@@ -863,6 +872,8 @@ Next, we can derive the logic equations for the next state of each flip-flop usi
     \begin{minipage}{0.65\textwidth}
         \centering
         \[\boxed{D_1 = A + \overline{Q1} \cdot Q0 + Q0 \cdot B + Q1 \cdot \overline{Q0} \cdot \overline{B}}\]
+        \caption{Logic Equation for $D_1$}
+        \label{eq:d1_logic_equation_example2}
     \end{minipage}
 \end{figure}
 
@@ -886,6 +897,8 @@ Next, we can derive the logic equations for the next state of each flip-flop usi
     \begin{minipage}{0.65\textwidth}
         \centering
         \[\boxed{D_0 = \overline{Q1} \cdot \overline{Q0} + \overline{Q1} \cdot A + \overline{Q0} \cdot A + Q1 \cdot B + Q1 \cdot Q0 \cdot \overline{A}}\]
+        \caption{Logic Equation for $D_0$}
+        \label{eq:d0_logic_equation_example2}
     \end{minipage}
 \end{figure}
 
@@ -899,6 +912,7 @@ Next, we can derive the logic equations for the next state of each flip-flop usi
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_AKK0T4B5ZE.png}
         \caption{Mealy and Moore FSMs (see Figure \ref{fig:mealy_moore_fsms})}
+        \label{fig:mealy_moore_fsms_example}
     \end{minipage}
 \end{figure}
 
@@ -1011,7 +1025,8 @@ Now we can derive the logic equations for the output ($Z$) and the next state of
             + Q_1 \cdot Q_0 \cdot A \\
             &= Q_1 \cdot A
         \end{align*}
-        \captionof{figure}{Logic Equations for the Mealy Machine}
+        \caption{Logic Equations for the Mealy Machine}
+        \label{eq:mealy_logic_equations}
     \end{minipage}
     \hfill
     \begin{minipage}{0.45\textwidth}
@@ -1047,6 +1062,7 @@ Assume, that some sequences from two keys produce valid words. We will use a sin
         \hline
     \end{tabular}
     \caption{Valid Sequences for Predictive Texting}
+    \label{tab:valid_sequences_predictive_texting}
 \end{table}
 
 \subsubsection{State Transition Diagram and Table}
@@ -1055,10 +1071,11 @@ Now we can design the state transition diagram and table for the Moore machine t
 
 \begin{figure}[H]
     \centering
-        \begin{minipage}{0.5\textwidth}
+    \begin{minipage}{0.5\textwidth}
         \centering
         \includegraphics[width=\textwidth]{images/pdfeditor_AKK0T4B5ZE_moore.png}
         \caption{Moore FSM}
+        \label{fig:moore_fsm_predictive_texting}
     \end{minipage}
 \end{figure}
 
@@ -1262,7 +1279,7 @@ Now we can construct the state transition table with the assigned binary values 
             &= \left(\overline{Q_2} \cdot \overline{Q_1} \cdot \overline{Q_0}\right) + \left(\overline{Q_2} \cdot \overline{Q_1} \cdot Q_0\right) = \overline{Q_2} \cdot \overline{Q_1}
         \end{align*}
         \caption{Logic Equations for the Predictive Texting FSM}
-        \label{fig:predictive_texting_fsm_logic_equations}
+        \label{eq:predictive_texting_fsm_logic_equations}
     \end{minipage}
 \end{figure}
 
@@ -1287,8 +1304,7 @@ Finally, we can draw the logic circuit for the predictive texting FSM using the 
 \subsubsection{Design Overview}
 
 In this example, we will design a complex FSM for controlling a batch mixing system. The process for mixing involves multiple steps:
-\begin{itemize}
-    \setlength{\itemsep}{0em}
+\begin{itemize}[noitemsep, topsep=0pt]
     \item Initialize process.
     \item Add first liquid to defined level in tank.
     \item Add second liquid to defined level in tank.
@@ -1405,6 +1421,8 @@ Again, instead of having a column for inputs we will have "transition conditions
           &     & $L0 + stop$ &  & Init & 000 \\
     \hline
     \end{tabular}
+    \caption{State Transition Table for Batch Mixing System Control FSM}
+    \label{tab:batch_mixing_fsm_state_transition_table}
 \end{table}
 
 \subsubsection{Logic Equations}
@@ -1453,6 +1471,8 @@ We can reconstruct the state transition table using One Hot encoding to show the
           &     & $L0 + stop$ &  & Init & 100000 \\
     \hline
     \end{tabular}
+    \caption{State Transition Table for Batch Mixing System Control FSM}
+    \label{tab:batch_mixing_fsm_state_transition_table_one_hot}
 \end{table}
 
 Again, we will not show the full derivation of logic equations using the One Hot encoding, but it can be done using Boolean algebra simplification techniques based on the state transition table. The logic equations will be simpler than those derived using binary encoding, but we will need 6 flip-flops instead of 3.
@@ -1463,8 +1483,7 @@ Again, we will not show the full derivation of logic equations using the One Hot
 
 Timing is a critical aspect of sequential circuit design. It involves ensuring that the signals in the circuit are stable and valid at the right times to avoid errors. Key timing parameters include setup time, hold time, clock-to-Q delay and propagation delay:
 
-\begin{itemize}
-    \setlength{\itemsep}{0em}
+\begin{itemize}[noitemsep, topsep=0pt]
     \item \textbf{Setup Time}: The minimum time before the clock edge that the input signal must be stable.
     \item \textbf{Hold Time}: The minimum time after the clock edge that the input signal must remain stable.
     \item \textbf{Clock-to-Q Delay}: The time it takes for the output to change after the clock edge.

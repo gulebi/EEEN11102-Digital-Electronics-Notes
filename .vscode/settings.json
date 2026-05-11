@@ -18,8 +18,8 @@
     ],
     // "latex-workshop.formatting.latex": "latexindent",
     "latex-workshop.showContextMenu": true,
-    "cSpell.words": ["combinational", "datapath", "Karnaugh", "Tclk"],
+    "cSpell.words": ["combinational", "datapath", "Demultiplexer", "Karnaugh", "NAND", "subtractor", "Tclk"],
     "latex-workshop.synctex.afterBuild.enabled": true,
-    "latex-workshop.view.pdf.zoom": "0.9",
+    "latex-workshop.view.pdf.zoom": "1.0",
     "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click"
 }
