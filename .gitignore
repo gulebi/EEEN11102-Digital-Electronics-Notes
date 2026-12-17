@@ -16,3 +16,12 @@
 # Temporary files
 *.tmp
 *.bak
+
+# Generated documents (PDF illustrations in images/ remain trackable)
+/main.pdf
+**/build/
+/dist/
+
+# Python publication helpers
+__pycache__/
+*.pyc

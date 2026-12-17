@@ -1,0 +1,91 @@
+name: Build and publish notes
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notes-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build PDF
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check release publication logic
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Use the source commit date for the PDF
+        shell: bash
+        run: |
+          echo "SOURCE_DATE_EPOCH=$(git show -s --format=%ct HEAD)" >> "$GITHUB_ENV"
+          echo "FORCE_SOURCE_DATE=1" >> "$GITHUB_ENV"
+          mkdir -p build/ci
+
+      - name: Compile the single-file document in A4 publication format
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          texlive_version: '2026'
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -synctex=0 -outdir=build/ci -auxdir=build/ci -out2dir=build/ci
+
+      - name: Prepare PDF and release metadata
+        run: python3 scripts/release.py prepare build/ci/main.pdf
+
+      - name: Save the compiled document
+        uses: actions/upload-artifact@v7
+        with:
+          name: notes-pdf
+          path: |
+            dist/Digital-Electronics-Notes.pdf
+            dist/notes-release.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Save compilation logs if the build fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: latex-logs
+          path: build/ci/*.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  publish:
+    name: Publish release
+    needs: build
+    if: >-
+      github.ref == 'refs/heads/master' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the release helper
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download the PDF from this workflow run
+        uses: actions/download-artifact@v8
+        with:
+          name: notes-pdf
+          path: dist
+
+      - name: Publish a complete release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 scripts/release.py publish

@@ -1,4 +1,4 @@
-\documentclass{article}
+\documentclass[titlepage]{article}
 \usepackage{graphicx} % Required for inserting images
 \usepackage{float} % Required for specifying the position of figures
 \usepackage[justification=centering]{caption} % Required for caption customization
@@ -9,9 +9,15 @@
 \usepackage{multirow} % Required for multi-row cells in tables
 \usepackage{enumitem} % Required for customizing lists
 
-\usepackage[letterpaper,top=2cm,bottom=2cm,left=4cm,right=4cm,marginparwidth=2cm]{geometry} % Adjust the page margins
+\usepackage[a4paper,top=2cm,bottom=2cm,left=4cm,right=4cm,marginparwidth=2cm]{geometry} % Match the publication layout
 
 \usepackage{titlesec} % Required for customizing section titles
+
+\titleformat{\section}
+{\normalfont\Large\bfseries\raggedright}
+{\thesection}
+{1em}
+{}
 
 \titleformat{\paragraph}[block] %  makes paragraph a block heading
 {\normalfont\normalsize\bfseries} % formatting
@@ -24,9 +30,9 @@
 {1ex} % space before
 {0.5em} % space after
 
-\title{Digital Electronics}
+\title{Digital Electronics Notes}
 \author{Gleb Ivanov}
-\date{May 2026}
+\date{\today}
 
 \begin{document}
 
@@ -1983,7 +1989,10 @@ Example of a 5-bit LFSR with taps at outputs ($Q_1$) and ($\overline{Q_2}$):
 
 The state transition sequence is:
 \[
-    00000 \rightarrow 10000 \rightarrow 11000 \rightarrow 01100 \rightarrow 10110 \rightarrow 01011 \rightarrow 00101 \rightarrow 00010 \rightarrow 10001 \rightarrow 11000 \rightarrow 01100 \rightarrow \dots
+    \begin{aligned}
+        00000 &\rightarrow 10000 \rightarrow 11000 \rightarrow 01100 \rightarrow 10110 \rightarrow 01011 \\
+              &\rightarrow 00101 \rightarrow 00010 \rightarrow 10001 \rightarrow 11000 \rightarrow 01100 \rightarrow \dots
+    \end{aligned}
 \]
 
 As it can be seen, the sequence repeats after the state 11000.
