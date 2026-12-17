@@ -1,0 +1,8 @@
+* text=auto
+*.yml text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+.latexmkrc text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary

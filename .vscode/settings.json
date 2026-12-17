@@ -1,6 +1,7 @@
 {
     "editor.wordWrap": "on",
     // "editor.defaultFormatter": "James-Yu.latex-workshop",
+
     "latex-workshop.latex.autoBuild.run": "onSave",
     "latex-workshop.latex.recipe.default": "lastUsed",
     "latex-workshop.latex.recipes": [
@@ -13,13 +14,72 @@
         {
             "name": "latexmk",
             "command": "latexmk",
-            "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "-pdf", "%DOC%"]
+            "args": [
+                "-cd",
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-halt-on-error",
+                "-file-line-error",
+                "-pdf",
+                "-outdir=%OUTDIR%",
+                "-auxdir=%AUXDIR%",
+                "-emulate-aux-dir",
+                "%DOC%"
+            ]
         }
     ],
+
     // "latex-workshop.formatting.latex": "latexindent",
+    "latex-workshop.view.pdf.viewer": "tab",
     "latex-workshop.showContextMenu": true,
-    "cSpell.words": ["combinational", "datapath", "Demultiplexer", "Karnaugh", "NAND", "subtractor", "Tclk"],
     "latex-workshop.synctex.afterBuild.enabled": true,
-    "latex-workshop.view.pdf.zoom": "1.0",
-    "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click"
+    // "latex-workshop.view.pdf.zoom": "1.0",
+    "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click",
+    "latex-workshop.latex.outDir": "%DIR%/build",
+    "latex-workshop.latex.auxDir": "%DIR%/build",
+
+    "github.copilot.enable": {
+        "*": true,
+        "plaintext": false,
+        "jsonc": false,
+        "markdown": true,
+        "scminput": false,
+        "latex": true
+    },
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "editor.inlineSuggest.enabled": true,
+
+    // Disable Copilot suggestions in JSONC configuration files, including this file.
+    "[jsonc]": {
+        "editor.inlineSuggest.enabled": false,
+        "github.copilot.nextEditSuggestions.enabled": false
+    },
+    "[markdown]": {
+        "editor.inlineSuggest.enabled": false,
+        "github.copilot.nextEditSuggestions.enabled": false
+    },
+
+    "files.associations": {
+        "*.sty": "latex"
+    },
+
+    "[latex]": {
+        "editor.autoIndent": "full",
+        "editor.formatOnSave": false
+    },
+
+    "git.autofetch": true,
+
+    "editor.folding": true,
+    "editor.showFoldingControls": "always",
+    "latex-workshop.view.outline.sections": [
+        "part",
+        "chapter",
+        "section",
+        "subsection",
+        "subsubsection",
+        "paragraph",
+        "subparagraph"
+    ],
+    "cSpell.words": ["combinational", "datapath", "Demultiplexer", "Karnaugh", "NAND", "subtractor", "Tclk"]
 }
